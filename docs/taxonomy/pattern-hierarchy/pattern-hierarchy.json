@@ -1,0 +1,4274 @@
+{
+  "schemaVersion": "1.2.3",
+  "title": "DsAlgo Hierarchical Problem-Solving Pattern Architecture (v1.2.3)",
+  "status": "v1_2_3_for_review",
+  "basedOnTaxonomyVersion": "1.1.0",
+  "note": "Removes artificial sorting-algorithm prerequisiteAnyOf groups from 5 nodes (ph-gr-earliest-finish, ph-gr-lateness, ph-int-partitioning, ph-int-weighted-dp, ph-bt-dup-skip) and records reference sorting algorithms in relatedTopics instead. Preserves all genuine prerequisites, 124/124 IDs, 23/23 canonical patterns, and 19-field schema. Master Taxonomy v1.1 untouched.",
+  "summaryCounts": {
+    "totalNodes": 124,
+    "mainPatternFamilies": 18,
+    "byNodeType": {
+      "main_pattern": 18,
+      "subpattern": 49,
+      "variation": 17,
+      "strategy": 14,
+      "hybrid_technique": 26
+    },
+    "byDifficulty": {
+      "Beginner": 33,
+      "Intermediate": 72,
+      "Advanced": 19
+    },
+    "byTracksMultiLabel": {
+      "core": 110,
+      "competitive": 32
+    },
+    "byVerificationStatus": {
+      "verified": 100,
+      "needs_review": 24
+    },
+    "v11CanonicalPatternsCovered": "23/23",
+    "reviewedEmptyPrerequisites": [
+      "ph-gm-layered",
+      "ph-int-merge",
+      "ph-intervals",
+      "ph-qd-kth-order"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "ph-two-pointers",
+      "name": "Two Pointers",
+      "nodeType": "main_pattern",
+      "parentId": null,
+      "children": [
+        "ph-tp-opposite-ends",
+        "ph-tp-same-direction",
+        "ph-tp-two-sequence",
+        "ph-tp-three-way-partition"
+      ],
+      "canonicalTopicId": "pat-two-pointers",
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Core cross-sequence mental model coordinating two indices to eliminate nested scans over ordered or linear data.",
+      "dataStructures": [
+        "ds-static-array",
+        "ds-dynamic-array",
+        "ds-string",
+        "ds-singly-linked-list"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "ds-static-array"
+      ],
+      "relatedTopics": [
+        "pat-sliding-window",
+        "pat-fast-slow-pointers"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-tp-opposite-ends",
+      "name": "Opposite-Ends Convergence",
+      "nodeType": "subpattern",
+      "parentId": "ph-two-pointers",
+      "children": [
+        "ph-tp-sorted-pair-sum",
+        "ph-tp-boundary-greedy-shrink"
+      ],
+      "canonicalTopicId": null,
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Distinct structural shape advancing left and right pointers inward using a monotonic elimination condition.",
+      "dataStructures": [
+        "ds-static-array",
+        "ds-string"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-two-pointers"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-tp-sorted-pair-sum",
+      "name": "Sorted Pair / K-Sum Reduction",
+      "nodeType": "variation",
+      "parentId": "ph-tp-opposite-ends",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Parameterizes opposite-ends convergence to match a target sum (2-Sum sorted, nested loops for 3-Sum/4-Sum). Often operates on already-sorted input; sorting is optional preprocessing (v1.2.2).",
+      "dataStructures": [
+        "ds-static-array"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-two-pointers"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-tp-same-direction",
+      "name": "Same-Direction Reader / Writer",
+      "nodeType": "subpattern",
+      "parentId": "ph-two-pointers",
+      "children": [
+        "ph-tp-fixed-offset-list"
+      ],
+      "canonicalTopicId": null,
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Separates scanning index from committed-write index to deduplicate, filter, or compact sequences in place.",
+      "dataStructures": [
+        "ds-static-array",
+        "ds-dynamic-array"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-two-pointers"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "USACO",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-tp-two-sequence",
+      "name": "Parallel Two-Sequence Merge Walk",
+      "nodeType": "subpattern",
+      "parentId": "ph-two-pointers",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Advances independent pointers across two already-sorted sequences to merge, intersect, or diff them linearly (related to the merge subroutine inside Merge Sort, not requiring it) (v1.2.2).",
+      "dataStructures": [
+        "ds-static-array",
+        "ds-singly-linked-list"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-two-pointers"
+      ],
+      "relatedTopics": [
+        "alg-mergesort"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CLRS-4",
+        "SW-4"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-tp-three-way-partition",
+      "name": "Three-Way Partitioning (Dutch National Flag)",
+      "nodeType": "subpattern",
+      "parentId": "ph-two-pointers",
+      "children": [],
+      "canonicalTopicId": "pat-dutch-national-flag",
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Extends two-pointer region boundaries to three regions (low/equal/high) in a single in-place pass.",
+      "dataStructures": [
+        "ds-static-array"
+      ],
+      "algorithms": [
+        "alg-3way-quicksort"
+      ],
+      "techniques": [],
+      "prerequisites": [
+        "pat-two-pointers"
+      ],
+      "relatedTopics": [
+        "alg-3way-quicksort"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "SW-4"
+      ],
+      "verificationStatus": "needs_review",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-tp-boundary-greedy-shrink",
+      "name": "Move-Limiting-Side Strategy",
+      "nodeType": "strategy",
+      "parentId": "ph-tp-opposite-ends",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Operational rule eliminating whichever endpoint limits the objective (e.g., shorter vertical boundary) to preserve global optimality.",
+      "dataStructures": [
+        "ds-static-array"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-two-pointers"
+      ],
+      "relatedTopics": [
+        "par-greedy"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH"
+      ],
+      "verificationStatus": "needs_review",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-sliding-window",
+      "name": "Sliding Window",
+      "nodeType": "main_pattern",
+      "parentId": null,
+      "children": [
+        "ph-sw-fixed-size",
+        "ph-sw-variable-size",
+        "ph-sw-hash-map",
+        "ph-sw-mono-queue",
+        "ph-sw-two-heaps"
+      ],
+      "canonicalTopicId": "pat-sliding-window",
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Maintains incremental aggregate state over a moving contiguous subarray or substring without recomputing from scratch.",
+      "dataStructures": [
+        "ds-static-array",
+        "ds-dynamic-array",
+        "ds-string"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-two-pointers"
+      ],
+      "relatedTopics": [
+        "pat-prefix-sum",
+        "pat-monotonic-queue"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-sw-fixed-size",
+      "name": "Fixed-Size Window",
+      "nodeType": "subpattern",
+      "parentId": "ph-sliding-window",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Slides a constant-length span k adding one incoming element and removing one outgoing element per step.",
+      "dataStructures": [
+        "ds-static-array",
+        "ds-string"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-sliding-window"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-sw-variable-size",
+      "name": "Variable-Size (Shrinkable) Window",
+      "nodeType": "subpattern",
+      "parentId": "ph-sliding-window",
+      "children": [
+        "ph-sw-at-most-k",
+        "ph-sw-non-shrinking"
+      ],
+      "canonicalTopicId": null,
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Expands right bound greedily and shrinks left bound whenever validity or optimality permits.",
+      "dataStructures": [
+        "ds-static-array",
+        "ds-string"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-sliding-window"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-sw-at-most-k",
+      "name": "Exact-K via At-Most-K Difference",
+      "nodeType": "variation",
+      "parentId": "ph-sw-variable-size",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Transforms non-monotonic exact-k counting into atMost(k) minus atMost(k - 1) where window validity is monotonic.",
+      "dataStructures": [
+        "ds-static-array",
+        "ds-hash-table"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-sliding-window"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "USACO"
+      ],
+      "verificationStatus": "needs_review",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-sw-hash-map",
+      "name": "Sliding Window + Frequency Hash Map",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-sliding-window",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Combines contiguous window pointers with hash-counted frequencies to track distinct characters, anagrams, or covering substrings.",
+      "dataStructures": [
+        "ds-hash-table",
+        "ds-string"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-sliding-window",
+        "ds-hash-table"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [
+        "pat-sliding-window",
+        "ds-hash-table"
+      ],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-sw-mono-queue",
+      "name": "Sliding Window + Monotonic Queue",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-sliding-window",
+      "children": [],
+      "canonicalTopicId": "pat-monotonic-queue",
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Pairs a moving window with a monotonic deque invariant to query window min/max in O(1) amortized time.",
+      "dataStructures": [
+        "ds-deque",
+        "ds-min-queue"
+      ],
+      "algorithms": [],
+      "techniques": [
+        "tech-amortized-analysis"
+      ],
+      "prerequisites": [
+        "pat-sliding-window",
+        "ds-deque"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [
+        "pat-sliding-window",
+        "ds-deque"
+      ],
+      "sourceRefs": [
+        "CPH",
+        "CP-ALG"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-sw-two-heaps",
+      "name": "Sliding Window + Two Heaps",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-sliding-window",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Advanced",
+      "tracks": [
+        "competitive",
+        "core"
+      ],
+      "classificationRationale": "Combines fixed-size window eviction with balanced dual heaps (using lazy deletion) to emit streaming window medians.",
+      "dataStructures": [
+        "ds-binary-heap"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-sliding-window",
+        "pat-two-heaps"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [
+        "pat-sliding-window",
+        "pat-two-heaps"
+      ],
+      "sourceRefs": [
+        "CS166"
+      ],
+      "verificationStatus": "needs_review",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-fast-slow",
+      "name": "Fast & Slow Pointers",
+      "nodeType": "main_pattern",
+      "parentId": null,
+      "children": [
+        "ph-fs-midpoint",
+        "ph-fs-cycle-detect",
+        "ph-fs-palindrome-list"
+      ],
+      "canonicalTopicId": "pat-fast-slow-pointers",
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Uses two references advancing at differing speeds (typically 1x vs 2x) across linear chains or functional sequences.",
+      "dataStructures": [
+        "ds-singly-linked-list",
+        "ds-circular-linked-list",
+        "cp-functional-graph"
+      ],
+      "algorithms": [
+        "alg-floyd-cycle"
+      ],
+      "techniques": [],
+      "prerequisites": [
+        "ds-singly-linked-list"
+      ],
+      "relatedTopics": [
+        "pat-two-pointers"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CP-ALG"
+      ],
+      "verificationStatus": "needs_review",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-fs-midpoint",
+      "name": "Midpoint Discovery (1x / 2x Speed)",
+      "nodeType": "subpattern",
+      "parentId": "ph-fast-slow",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Advances slow (1x) and fast (2x) pointers to reach the center of a singly linked list in one pass without precomputing length (narrowed per R1-A; fixed-offset k-th-from-end separated under Same-Direction Two Pointers).",
+      "dataStructures": [
+        "ds-singly-linked-list"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "ds-singly-linked-list"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "ODS"
+      ],
+      "verificationStatus": "needs_review",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-fs-cycle-detect",
+      "name": "Cycle Detection & Entry Point",
+      "nodeType": "subpattern",
+      "parentId": "ph-fast-slow",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Applies relative-speed convergence (implemented by Floyd's or Brent's algorithm) to detect cycles and locate their entry node.",
+      "dataStructures": [
+        "ds-singly-linked-list",
+        "cp-functional-graph"
+      ],
+      "algorithms": [
+        "alg-floyd-cycle"
+      ],
+      "techniques": [],
+      "prerequisites": [
+        "pat-fast-slow-pointers"
+      ],
+      "relatedTopics": [
+        "alg-floyd-cycle"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CP-ALG",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-in-place-linear",
+      "name": "In-Place Linked-List Pointer Rewiring",
+      "nodeType": "main_pattern",
+      "parentId": null,
+      "children": [
+        "ph-ipl-full-reversal",
+        "ph-ipl-dummy-sentinel"
+      ],
+      "canonicalTopicId": "pat-in-place-reversal",
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Mutates linked-list next/previous pointers directly in O(1) auxiliary space without duplicating nodes. Narrowed in v1.1 (C1) to exclude array Cyclic Placement.",
+      "dataStructures": [
+        "ds-singly-linked-list",
+        "ds-doubly-linked-list"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "ds-singly-linked-list"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "ODS"
+      ],
+      "verificationStatus": "needs_review",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-ipl-full-reversal",
+      "name": "Full & Sublist Pointer Rewiring",
+      "nodeType": "subpattern",
+      "parentId": "ph-in-place-linear",
+      "children": [
+        "ph-ipl-k-group"
+      ],
+      "canonicalTopicId": null,
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Iteratively redirects next pointers across a list or bounded [L, R] subrange using prev/curr/next cursors.",
+      "dataStructures": [
+        "ds-singly-linked-list"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "ds-singly-linked-list"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "ODS"
+      ],
+      "verificationStatus": "needs_review",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-ipl-k-group",
+      "name": "K-Group Chunk Reversal",
+      "nodeType": "variation",
+      "parentId": "ph-ipl-full-reversal",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Applies sublist pointer reversal repeatedly to consecutive fixed-size blocks of length k, splicing chunk boundaries.",
+      "dataStructures": [
+        "ds-singly-linked-list"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-in-place-reversal"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "ODS"
+      ],
+      "verificationStatus": "needs_review",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-ipl-cyclic-placement",
+      "name": "Index-as-Hash (Cyclic Placement)",
+      "nodeType": "subpattern",
+      "parentId": "ph-hash-lookup",
+      "children": [],
+      "canonicalTopicId": "pat-cyclic-sort",
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Associative index-as-hash placement swapping bounded integers (1..n or 0..n-1) to index slots in O(n) time. Re-parented under Hash Lookup (C1); distinct from O(n²) Cycle Sort.",
+      "dataStructures": [
+        "ds-static-array"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "ds-static-array"
+      ],
+      "relatedTopics": [
+        "alg-counting-sort"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [],
+      "verificationStatus": "needs_review",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-prefix-diff",
+      "name": "Prefix Sum & Difference Array",
+      "nodeType": "main_pattern",
+      "parentId": null,
+      "children": [
+        "ph-pd-1d-prefix",
+        "ph-pd-diff-array",
+        "ph-pd-prefix-hash",
+        "ph-pd-prefix-bit",
+        "ph-pd-prefix-suffix",
+        "ph-pd-tree-diff"
+      ],
+      "canonicalTopicId": "pat-prefix-sum",
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Unified family (H1 Option A) contrasting dual operators: Prefix Sum (cumulative integral for static queries) and Difference Array (discrete derivative for offline range updates), plus Prefix/Suffix decomposition.",
+      "dataStructures": [
+        "ds-static-array",
+        "ds-matrix"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "ds-static-array"
+      ],
+      "relatedTopics": [
+        "ads-fenwick-tree",
+        "pat-hash-lookup"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "USACO",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-pd-1d-prefix",
+      "name": "1D Prefix Aggregates (Sum / XOR / Product)",
+      "nodeType": "subpattern",
+      "parentId": "ph-prefix-diff",
+      "children": [
+        "ph-pd-2d-prefix"
+      ],
+      "canonicalTopicId": null,
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Cumulative array answering static [L, R] queries via inverse subtraction or XOR cancellation.",
+      "dataStructures": [
+        "ds-static-array"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-prefix-sum"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "USACO",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-pd-2d-prefix",
+      "name": "2D Prefix Sums (Submatrix Queries)",
+      "nodeType": "variation",
+      "parentId": "ph-pd-1d-prefix",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Generalizes prefix sums to grids using inclusion-exclusion to query arbitrary axis-aligned rectangles in O(1).",
+      "dataStructures": [
+        "ds-matrix"
+      ],
+      "algorithms": [],
+      "techniques": [
+        "tech-inclusion-exclusion"
+      ],
+      "prerequisites": [
+        "pat-prefix-sum",
+        "ds-matrix"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "USACO",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-pd-diff-array",
+      "name": "Difference Array (Imos Method)",
+      "nodeType": "subpattern",
+      "parentId": "ph-prefix-diff",
+      "children": [
+        "ph-pd-2d-diff"
+      ],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Inverse of prefix sum: records +v at L and -v at R+1, then runs a single prefix sweep to materialize all range updates.",
+      "dataStructures": [
+        "ds-static-array",
+        "ds-matrix"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-prefix-sum"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "USACO",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-pd-prefix-hash",
+      "name": "Prefix Sum + Hash Map",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-prefix-diff",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Stores frequencies or earliest indices of prior prefix sums in a hash map to count or bound subarrays matching target sum/modulo.",
+      "dataStructures": [
+        "ds-static-array",
+        "ds-hash-table"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-prefix-sum",
+        "ds-hash-table"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [
+        "pat-prefix-sum",
+        "ds-hash-table"
+      ],
+      "sourceRefs": [
+        "USACO",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-pd-prefix-bit",
+      "name": "Dynamic Prefix Sums + Fenwick / Segment Tree",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-prefix-diff",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Upgrades static prefix sums to mutable arrays by replacing flat cumulative tables with a Fenwick or Segment Tree.",
+      "dataStructures": [
+        "ads-fenwick-tree",
+        "ads-segment-tree"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-prefix-sum",
+        "ads-fenwick-tree"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [
+        "pat-prefix-sum",
+        "ads-fenwick-tree"
+      ],
+      "sourceRefs": [
+        "CPH",
+        "CP-ALG"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-hash-lookup",
+      "name": "Frequency Counting & Hash Lookup",
+      "nodeType": "main_pattern",
+      "parentId": null,
+      "children": [
+        "ph-ipl-cyclic-placement",
+        "ph-hl-complement",
+        "ph-hl-canonical-key",
+        "ph-hl-freq-bucket"
+      ],
+      "canonicalTopicId": "pat-hash-lookup",
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Converts quadratic membership or pairing scans into expected O(1) dictionary/set lookups.",
+      "dataStructures": [
+        "ds-hash-table",
+        "ds-hash-set",
+        "adt-map"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "ds-hash-table"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "MIT-6006",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-hl-complement",
+      "name": "Complement / Seen-Set Lookup",
+      "nodeType": "subpattern",
+      "parentId": "ph-hash-lookup",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Checks whether a required partner key (e.g., target - x) has already been observed while scanning once.",
+      "dataStructures": [
+        "ds-hash-table",
+        "ds-hash-set"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "ds-hash-table"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "MIT-6006",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-hl-canonical-key",
+      "name": "Canonical Signature Grouping",
+      "nodeType": "subpattern",
+      "parentId": "ph-hash-lookup",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Maps equivalent objects (anagrams, isomorphic strings, collinear slopes) to a normalized hash key to bucket equivalence classes.",
+      "dataStructures": [
+        "ds-hash-table",
+        "ds-string"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "ds-hash-table"
+      ],
+      "relatedTopics": [
+        "tech-string-hashing"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "MIT-6006",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-hl-freq-bucket",
+      "name": "Frequency Counting / Counting Map",
+      "nodeType": "subpattern",
+      "parentId": "ph-hash-lookup",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Promoted from variation to subpattern (C4): counting element multiplicities is a core structural pattern inside Frequency Counting & Hash Lookup.",
+      "dataStructures": [
+        "ds-hash-table",
+        "ds-static-array"
+      ],
+      "algorithms": [
+        "alg-counting-sort"
+      ],
+      "techniques": [],
+      "prerequisites": [
+        "ds-hash-table"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CLRS-4",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-monotonic",
+      "name": "Monotonic Stack & Queue Patterns",
+      "nodeType": "main_pattern",
+      "parentId": null,
+      "children": [
+        "ph-mono-nge",
+        "ph-mono-dp-queue",
+        "ph-mono-greedy-budget"
+      ],
+      "canonicalTopicId": "pat-monotonic-stack",
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Maintains strictly sorted active candidates inside a linear container so each element is pushed and popped at most once.",
+      "dataStructures": [
+        "ds-stack",
+        "ds-deque",
+        "ds-min-stack",
+        "ds-min-queue"
+      ],
+      "algorithms": [],
+      "techniques": [
+        "tech-amortized-analysis"
+      ],
+      "prerequisites": [
+        "ds-stack"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-mono-nge",
+      "name": "Next / Previous Greater or Smaller Element",
+      "nodeType": "subpattern",
+      "parentId": "ph-monotonic",
+      "children": [
+        "ph-mono-span",
+        "ph-mono-contribution"
+      ],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Resolves nearest dominating or dominated neighbor on left/right for every array index in O(n) total time.",
+      "dataStructures": [
+        "ds-stack",
+        "ds-static-array"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-monotonic-stack"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-mono-span",
+      "name": "Boundary / Histogram Span Expansion",
+      "nodeType": "variation",
+      "parentId": "ph-mono-nge",
+      "children": [
+        "ph-mono-2d-matrix"
+      ],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Combines left and right nearest-smaller bounds to measure maximal contiguous rectangle or trapping regions per bar.",
+      "dataStructures": [
+        "ds-stack",
+        "ds-static-array"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-monotonic-stack"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-mono-contribution",
+      "name": "Contribution-to-Subarrays Counting",
+      "nodeType": "strategy",
+      "parentId": "ph-mono-nge",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Advanced",
+      "tracks": [
+        "competitive",
+        "core"
+      ],
+      "classificationRationale": "Multiplies each element's value by (i - prev) × (next - i) to aggregate min/max across all subarrays in O(n) time.",
+      "dataStructures": [
+        "ds-stack"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-monotonic-stack"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "USACO",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-mono-dp-queue",
+      "name": "Monotonic Queue DP Optimization",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-monotonic",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Advanced",
+      "tracks": [
+        "competitive"
+      ],
+      "classificationRationale": "Applies a monotonic deque to sliding-range DP transitions to cut O(n·k) recurrences down to O(n).",
+      "dataStructures": [
+        "ds-deque"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-monotonic-queue",
+        "par-dynamic-programming"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [
+        "pat-monotonic-queue",
+        "par-dynamic-programming"
+      ],
+      "sourceRefs": [
+        "CP-ALG",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-bs-answer",
+      "name": "Binary Search & Monotonic Search Space",
+      "nodeType": "main_pattern",
+      "parentId": null,
+      "children": [
+        "ph-bs-boundary",
+        "ph-bs-parametric",
+        "ph-bs-greedy-hybrid",
+        "ph-bs-graph-hybrid",
+        "ph-bs-parallel-offline",
+        "ph-bs-rotated",
+        "ph-bs-continuous"
+      ],
+      "canonicalTopicId": "pat-binary-search-answer",
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Applies logarithmic halving to any discrete or continuous predicate transitioning monotonically from false to true.",
+      "dataStructures": [
+        "ds-static-array"
+      ],
+      "algorithms": [
+        "alg-binary-search"
+      ],
+      "techniques": [],
+      "prerequisites": [
+        "alg-binary-search"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "USACO",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-bs-boundary",
+      "name": "First-True / Last-True Boundary Template",
+      "nodeType": "strategy",
+      "parentId": "ph-bs-answer",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Standardized loop-invariant strategy avoiding off-by-one bugs when locating lower_bound or upper_bound transitions.",
+      "dataStructures": [],
+      "algorithms": [
+        "alg-binary-search"
+      ],
+      "techniques": [],
+      "prerequisites": [
+        "alg-binary-search"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "USACO",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-bs-parametric",
+      "name": "Binary Search on Answer (Parametric Search)",
+      "nodeType": "subpattern",
+      "parentId": "ph-bs-answer",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Guesses candidate objective values instead of array indices, checking feasibility with a separate predicate.",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "alg-binary-search"
+      ],
+      "relatedTopics": [
+        "cp-alien-trick"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "USACO",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-bs-greedy-hybrid",
+      "name": "Binary Search on Answer + Greedy Feasibility",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-bs-answer",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Checks candidate threshold x via a linear greedy placement/partition pass (e.g., aggressive placement, minimize max load).",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-binary-search-answer",
+        "par-greedy"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [
+        "pat-binary-search-answer",
+        "par-greedy"
+      ],
+      "sourceRefs": [
+        "USACO",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-bs-graph-hybrid",
+      "name": "Binary Search on Answer + Graph / DSU Check",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-bs-answer",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Advanced",
+      "tracks": [
+        "competitive",
+        "core"
+      ],
+      "classificationRationale": "Tests edge-weight or capacity threshold x using BFS, DFS, or DSU connectivity.",
+      "dataStructures": [
+        "ds-dsu",
+        "ds-adjacency-list"
+      ],
+      "algorithms": [
+        "alg-bfs",
+        "alg-dfs"
+      ],
+      "techniques": [],
+      "prerequisites": [
+        "pat-binary-search-answer",
+        "ds-dsu"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [
+        "pat-binary-search-answer",
+        "ds-dsu"
+      ],
+      "sourceRefs": [
+        "USACO",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-bs-parallel-offline",
+      "name": "Parallel Binary Search (Multi-Query)",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-bs-answer",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Advanced",
+      "tracks": [
+        "competitive"
+      ],
+      "classificationRationale": "Combines offline query batching with shared data-structure sweeps to bisect answers for Q independent queries simultaneously.",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [
+        "tech-parallel-binary-search",
+        "tech-offline-processing"
+      ],
+      "prerequisites": [
+        "pat-binary-search-answer",
+        "tech-offline-processing"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [
+        "pat-binary-search-answer",
+        "tech-offline-processing"
+      ],
+      "sourceRefs": [
+        "CP-ALG",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-intervals",
+      "name": "Intervals & Event Sweep Patterns",
+      "nodeType": "main_pattern",
+      "parentId": null,
+      "children": [
+        "ph-int-merge",
+        "ph-int-sweep-events",
+        "ph-int-scheduling",
+        "ph-int-partitioning",
+        "ph-int-weighted-dp"
+      ],
+      "canonicalTopicId": "pat-merge-intervals",
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Reasons about 1D segments [L, R] by sorting endpoints or converting intervals into chronological start/end events. Any O(n log n) comparison sort suffices (alg-mergesort is not mandatory; Master Taxonomy v1.1 has no generic sorting topic, so classic alternatives live in prerequisiteAnyOf).",
+      "dataStructures": [
+        "ds-static-array",
+        "ds-ordered-set"
+      ],
+      "algorithms": [],
+      "techniques": [
+        "tech-sweep-line"
+      ],
+      "prerequisites": [],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "KT",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [
+        [
+          "alg-mergesort",
+          "alg-quicksort",
+          "alg-heapsort"
+        ]
+      ],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-int-merge",
+      "name": "Overlapping Interval Merging",
+      "nodeType": "subpattern",
+      "parentId": "ph-intervals",
+      "children": [
+        "ph-int-intersection"
+      ],
+      "canonicalTopicId": null,
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Sorts intervals by start coordinate and coalesces adjacent overlapping spans in a single pass. Any O(n log n) comparison sort suffices (alg-mergesort is not mandatory; alternatives in prerequisiteAnyOf).",
+      "dataStructures": [
+        "ds-static-array"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "USACO"
+      ],
+      "verificationStatus": "needs_review",
+      "prerequisiteAnyOf": [
+        [
+          "alg-mergesort",
+          "alg-quicksort",
+          "alg-heapsort"
+        ]
+      ],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-int-intersection",
+      "name": "Two-List Interval Intersection",
+      "nodeType": "variation",
+      "parentId": "ph-int-merge",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Pairs interval merging ideas with two parallel pointers to output overlaps between two sorted interval lists.",
+      "dataStructures": [
+        "ds-static-array"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-merge-intervals",
+        "pat-two-pointers"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "USACO"
+      ],
+      "verificationStatus": "needs_review",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-int-sweep-events",
+      "name": "Sweep Line + Active Set / Fenwick",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-intervals",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Transforms 1D/2D segments into sorted events processed against an active ordered set, heap, or Fenwick tree (cross-links canonical tech-sweep-line).",
+      "dataStructures": [
+        "ds-binary-heap",
+        "ds-ordered-set",
+        "ads-fenwick-tree"
+      ],
+      "algorithms": [],
+      "techniques": [
+        "tech-sweep-line"
+      ],
+      "prerequisites": [
+        "tech-sweep-line",
+        "ads-fenwick-tree"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [
+        "tech-sweep-line",
+        "ads-fenwick-tree"
+      ],
+      "sourceRefs": [
+        "CPH",
+        "CP-ALG",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-priority-selection",
+      "name": "Priority & Selection Patterns",
+      "nodeType": "main_pattern",
+      "parentId": null,
+      "children": [
+        "ph-ps-top-k",
+        "ph-ps-two-heaps",
+        "ph-ps-lazy-deletion",
+        "ph-ps-k-way-merge"
+      ],
+      "canonicalTopicId": "pat-top-k",
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Uses priority queues or bounded selection structures to maintain extrema, medians, or merged sorted fronts efficiently.",
+      "dataStructures": [
+        "adt-priority-queue",
+        "ds-binary-heap"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "ds-binary-heap"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CLRS-4",
+        "SW-4"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-ps-top-k",
+      "name": "Bounded-Heap Top-K Selection",
+      "nodeType": "subpattern",
+      "parentId": "ph-priority-selection",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Caps a min-heap (for K largest) or max-heap (for K smallest) at size K to achieve O(N log K) streaming selection.",
+      "dataStructures": [
+        "ds-binary-heap"
+      ],
+      "algorithms": [
+        "alg-quickselect"
+      ],
+      "techniques": [],
+      "prerequisites": [
+        "ds-binary-heap"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CLRS-4",
+        "SW-4"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-ps-two-heaps",
+      "name": "Two Heaps (Dual-Heap Streaming Median)",
+      "nodeType": "subpattern",
+      "parentId": "ph-priority-selection",
+      "children": [],
+      "canonicalTopicId": "pat-two-heaps",
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Balances a lower max-heap and upper min-heap so size difference stays ≤ 1 for O(1) running median queries.",
+      "dataStructures": [
+        "ds-binary-heap"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "ds-binary-heap"
+      ],
+      "relatedTopics": [
+        "ads-order-statistic-tree"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CLRS-4"
+      ],
+      "verificationStatus": "needs_review",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-ps-lazy-deletion",
+      "name": "Lazy Deletion Strategy",
+      "nodeType": "strategy",
+      "parentId": "ph-priority-selection",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Defers arbitrary heap removals by recording invalidated entries in a hash map/secondary heap and discarding them only when surfacing at top().",
+      "dataStructures": [
+        "ds-binary-heap",
+        "ds-hash-table"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "ds-binary-heap",
+        "ds-hash-table"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-ps-k-way-merge",
+      "name": "K-Way Sorted Merge",
+      "nodeType": "subpattern",
+      "parentId": "ph-priority-selection",
+      "children": [],
+      "canonicalTopicId": "pat-k-way-merge",
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Pushes the active frontier head of k already-sorted sequences into a min-heap to emit globally sorted output in O(N log k) (generalizes Merge Sort's 2-way merge, not requiring it) (v1.2.2).",
+      "dataStructures": [
+        "ds-binary-heap",
+        "ds-singly-linked-list"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "ds-binary-heap"
+      ],
+      "relatedTopics": [
+        "alg-mergesort"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CLRS-4",
+        "SW-4"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-tree-dfs",
+      "name": "Tree Traversal & Subtree Aggregation",
+      "nodeType": "main_pattern",
+      "parentId": null,
+      "children": [
+        "ph-tree-top-down",
+        "ph-tree-bottom-up",
+        "ph-tree-euler-range",
+        "ph-tree-small-to-large",
+        "ph-tree-diameter"
+      ],
+      "canonicalTopicId": "pat-tree-dfs",
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Exploits acyclic tree hierarchy to propagate constraints downward or aggregate subtree summaries upward.",
+      "dataStructures": [
+        "ds-binary-tree",
+        "ds-n-ary-tree"
+      ],
+      "algorithms": [
+        "alg-tree-traversals",
+        "alg-dfs"
+      ],
+      "techniques": [],
+      "prerequisites": [
+        "alg-tree-traversals"
+      ],
+      "relatedTopics": [
+        "alg-binary-lifting",
+        "alg-lca-euler-rmq",
+        "alg-tarjan-offline-lca"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-tree-top-down",
+      "name": "Top-Down Path State Propagation",
+      "nodeType": "strategy",
+      "parentId": "ph-tree-dfs",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Carries ancestor metrics (depth, min/max bound, path sum) as parameters from root toward leaves.",
+      "dataStructures": [
+        "ds-binary-tree"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-tree-dfs"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-tree-bottom-up",
+      "name": "Bottom-Up Subtree Aggregation",
+      "nodeType": "strategy",
+      "parentId": "ph-tree-dfs",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Combines child return values in postorder to compute heights, subtree sizes, LCA hits, or diameters.",
+      "dataStructures": [
+        "ds-binary-tree",
+        "ds-n-ary-tree"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-tree-dfs"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-tree-euler-range",
+      "name": "Tree DFS + Euler Tour + Range Query DS",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-tree-dfs",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "competitive",
+        "core"
+      ],
+      "classificationRationale": "Flattens subtrees into contiguous array intervals via DFS entry/exit times so Fenwick/Segment trees answer subtree updates & queries.",
+      "dataStructures": [
+        "ads-fenwick-tree",
+        "ads-segment-tree"
+      ],
+      "algorithms": [],
+      "techniques": [
+        "tech-euler-tour"
+      ],
+      "prerequisites": [
+        "pat-tree-dfs",
+        "tech-euler-tour",
+        "ads-fenwick-tree"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [
+        "tech-euler-tour",
+        "ads-fenwick-tree"
+      ],
+      "sourceRefs": [
+        "USACO",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-tree-small-to-large",
+      "name": "Tree DFS + Small-to-Large Merging",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-tree-dfs",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Advanced",
+      "tracks": [
+        "competitive"
+      ],
+      "classificationRationale": "Reuses each heavy child's container in place and merges light children into it for O(n log n) total subtree distinct-set queries.",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [
+        "tech-small-to-large"
+      ],
+      "prerequisites": [
+        "pat-tree-dfs",
+        "tech-small-to-large"
+      ],
+      "relatedTopics": [
+        "cp-hld",
+        "cp-centroid-decomposition"
+      ],
+      "hybridComponents": [
+        "pat-tree-dfs",
+        "tech-small-to-large"
+      ],
+      "sourceRefs": [
+        "USACO",
+        "CP-ALG"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-graph-modeling",
+      "name": "Graph Traversal & State-Space Modeling",
+      "nodeType": "main_pattern",
+      "parentId": null,
+      "children": [
+        "ph-gm-flood-fill",
+        "ph-gm-layered",
+        "ph-gm-functional-decomp",
+        "ph-gm-bipartite-color",
+        "ph-gm-topo-dag-dp",
+        "ph-gm-multi-source"
+      ],
+      "canonicalTopicId": "pat-graph-modeling",
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Frames non-obvious constraints, grids, or transitions as vertices and edges so standard BFS/DFS/Dijkstra solves them.",
+      "dataStructures": [
+        "ds-adjacency-list",
+        "ds-matrix",
+        "ds-queue"
+      ],
+      "algorithms": [
+        "alg-bfs",
+        "alg-dfs"
+      ],
+      "techniques": [],
+      "prerequisites": [
+        "alg-bfs",
+        "alg-dfs"
+      ],
+      "relatedTopics": [
+        "alg-01-bfs"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-gm-flood-fill",
+      "name": "Implicit Grid Flood Fill",
+      "nodeType": "subpattern",
+      "parentId": "ph-graph-modeling",
+      "children": [],
+      "canonicalTopicId": "pat-grid-flood-fill",
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Treats 2D matrix cells as graph vertices with 4- or 8-directional neighbor offsets for component labeling and shortest grid paths.",
+      "dataStructures": [
+        "ds-matrix",
+        "ds-queue",
+        "ds-dsu"
+      ],
+      "algorithms": [
+        "alg-bfs",
+        "alg-dfs"
+      ],
+      "techniques": [],
+      "prerequisites": [
+        "ds-matrix",
+        "alg-bfs"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "USACO",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-gm-multi-source",
+      "name": "Multi-Source Simultaneous Expansion",
+      "nodeType": "variation",
+      "parentId": "ph-graph-modeling",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Seeds BFS queue with all sources at distance 0 across general graphs or grids to compute minimum distance from every vertex to the nearest source in one pass (DEF-11a).",
+      "dataStructures": [
+        "ds-adjacency-list",
+        "ds-matrix",
+        "ds-queue"
+      ],
+      "algorithms": [
+        "alg-multi-source-bfs"
+      ],
+      "techniques": [],
+      "prerequisites": [
+        "alg-bfs"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-gm-layered",
+      "name": "Layered State-Space (Vertex Splitting)",
+      "nodeType": "subpattern",
+      "parentId": "ph-graph-modeling",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Encodes auxiliary state (remaining fuel, parity, coupons, collected bitmask) directly into tuple vertices (node, state). Shortest-path algorithm depends on edge weights: unweighted uses alg-bfs, {0,1}-weighted uses alg-01-bfs, and non-negative weighted uses alg-dijkstra (empty mandatory prerequisites justified: all options live in prerequisiteAnyOf).",
+      "dataStructures": [
+        "ds-adjacency-list",
+        "ds-bit-array"
+      ],
+      "algorithms": [
+        "alg-bfs",
+        "alg-01-bfs",
+        "alg-dijkstra"
+      ],
+      "techniques": [],
+      "prerequisites": [],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [
+        [
+          "alg-bfs",
+          "alg-01-bfs",
+          "alg-dijkstra"
+        ]
+      ],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-gm-functional-decomp",
+      "name": "Functional Graph Cycle-Tree Decomposition",
+      "nodeType": "subpattern",
+      "parentId": "ph-graph-modeling",
+      "children": [
+        "ph-gm-functional-jump"
+      ],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "competitive",
+        "core"
+      ],
+      "classificationRationale": "Decomposes out-degree-1 graphs (canonical cp-functional-graph) into directed cycles with inward trees, answering k-step jumps via binary lifting.",
+      "dataStructures": [
+        "cp-functional-graph"
+      ],
+      "algorithms": [
+        "alg-floyd-cycle",
+        "alg-binary-lifting"
+      ],
+      "techniques": [],
+      "prerequisites": [
+        "cp-functional-graph"
+      ],
+      "relatedTopics": [
+        "pat-fast-slow-pointers"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-backtracking",
+      "name": "Backtracking & Choice-Tree Search",
+      "nodeType": "subpattern",
+      "parentId": "ph-exhaustive-search",
+      "children": [
+        "ph-bt-subsets",
+        "ph-bt-permutations",
+        "ph-bt-constraint",
+        "ph-bt-dup-skip"
+      ],
+      "canonicalTopicId": "pat-subset-backtracking",
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Preserved ID (C3/H3): recursive choose-recurse-undo subpattern under Exhaustive & Split-Space Search.",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [
+        "tech-pruning"
+      ],
+      "prerequisites": [
+        "par-backtracking"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "JE",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-bt-subsets",
+      "name": "Include / Exclude Subset Tree",
+      "nodeType": "subpattern",
+      "parentId": "ph-backtracking",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Branches binarily on whether to include or skip the current item to generate all 2^n subsets or combination sums.",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "par-backtracking"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "JE",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-bt-permutations",
+      "name": "Ordering / Permutation Tree",
+      "nodeType": "subpattern",
+      "parentId": "ph-backtracking",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Tracks used items or swaps positions to enumerate valid n! orderings, optionally skipping duplicate siblings.",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "par-backtracking"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "JE",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-bt-constraint",
+      "name": "Constraint-Pruned Placement",
+      "nodeType": "variation",
+      "parentId": "ph-backtracking",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Maintains incremental row/column/diagonal/box occupancy checks to cut invalid branches immediately (e.g., N-Queens, Sudoku).",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [
+        "tech-pruning"
+      ],
+      "prerequisites": [
+        "par-backtracking",
+        "tech-pruning"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "JE",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-bt-mitm",
+      "name": "Meet in the Middle + Hash / Binary Search",
+      "nodeType": "subpattern",
+      "parentId": "ph-exhaustive-search",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "competitive",
+        "core"
+      ],
+      "classificationRationale": "Splits exponential search space into two halves joined using either a hash table or sorting with binary search (reclassified to subpattern to keep alternative lookup choices separate from genuine cooperating hybrids; mirrors Master Taxonomy v1.1 par-meet-in-the-middle).",
+      "dataStructures": [
+        "ds-hash-table"
+      ],
+      "algorithms": [
+        "alg-binary-search"
+      ],
+      "techniques": [],
+      "prerequisites": [
+        "par-meet-in-the-middle"
+      ],
+      "relatedTopics": [
+        "pat-subset-backtracking"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [
+        [
+          "ds-hash-table",
+          "alg-binary-search"
+        ]
+      ],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-dnc-agg",
+      "name": "Divide-and-Conquer Aggregation",
+      "nodeType": "main_pattern",
+      "parentId": null,
+      "children": [
+        "ph-dnc-inversions",
+        "ph-dnc-cdq"
+      ],
+      "canonicalTopicId": "pat-merge-sort-inversions",
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Piggybacks cross-half pair counting or range aggregation onto a recursive split-and-merge structure.",
+      "dataStructures": [],
+      "algorithms": [
+        "alg-mergesort"
+      ],
+      "techniques": [],
+      "prerequisites": [
+        "par-divide-and-conquer"
+      ],
+      "relatedTopics": [
+        "alg-closest-pair",
+        "cp-dnc-dp"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "KT",
+        "CP-ALG"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-dnc-inversions",
+      "name": "Merge-Sort Inversion / Pair Counting",
+      "nodeType": "subpattern",
+      "parentId": "ph-dnc-agg",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Counts ordered pairs satisfying cross-half inequalities in linear merge time per recursion level.",
+      "dataStructures": [],
+      "algorithms": [
+        "alg-mergesort"
+      ],
+      "techniques": [],
+      "prerequisites": [
+        "alg-mergesort"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "KT",
+        "CP-ALG"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-dnc-bit-coord",
+      "name": "Coordinate Compression + Fenwick Counting",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-query-decomp",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "competitive",
+        "core"
+      ],
+      "classificationRationale": "Replaces merge-sort D&C counting with coordinate compression and Fenwick tree prefix queries. Re-parented to Advanced Range & Offline Query Patterns (C2); retains legacy ph-dnc-* ID prefix for compatibility.",
+      "dataStructures": [
+        "ads-fenwick-tree"
+      ],
+      "algorithms": [],
+      "techniques": [
+        "tech-coordinate-compression"
+      ],
+      "prerequisites": [
+        "ads-fenwick-tree",
+        "tech-coordinate-compression"
+      ],
+      "relatedTopics": [
+        "pat-merge-sort-inversions"
+      ],
+      "hybridComponents": [
+        "ads-fenwick-tree",
+        "tech-coordinate-compression"
+      ],
+      "sourceRefs": [
+        "CP-ALG",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-dnc-cdq",
+      "name": "Offline Time-Dimension D&C (CDQ)",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-dnc-agg",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Advanced",
+      "tracks": [
+        "competitive"
+      ],
+      "classificationRationale": "Splits offline updates and queries across time, projecting left-half updates onto right-half queries via sorting + BIT.",
+      "dataStructures": [
+        "ads-fenwick-tree"
+      ],
+      "algorithms": [],
+      "techniques": [
+        "cp-cdq-dnc",
+        "tech-offline-processing"
+      ],
+      "prerequisites": [
+        "cp-cdq-dnc"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [
+        "par-divide-and-conquer",
+        "ads-fenwick-tree",
+        "tech-offline-processing"
+      ],
+      "sourceRefs": [
+        "CP-ALG"
+      ],
+      "verificationStatus": "needs_review",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-greedy-exchange",
+      "name": "Greedy Choice & Exchange Patterns",
+      "nodeType": "main_pattern",
+      "parentId": null,
+      "children": [
+        "ph-gr-earliest-finish",
+        "ph-gr-lateness",
+        "ph-gr-regret"
+      ],
+      "canonicalTopicId": "pat-exchange-argument",
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Selects locally optimal actions proven globally optimal by exchange or stays-ahead invariants.",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "par-greedy"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "KT",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-gr-earliest-finish",
+      "name": "Earliest Finish Time (Interval Selection)",
+      "nodeType": "strategy",
+      "parentId": "ph-greedy-exchange",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Sorts intervals by end time to maximize the number of mutually compatible activities. Conceptually requires sorting by finish time rather than a specific sorting algorithm (reference sorts listed in relatedTopics; Master Taxonomy v1.1 lacks a generic Sorting topic) (v1.2.3).",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "par-greedy"
+      ],
+      "relatedTopics": [
+        "pat-merge-intervals",
+        "alg-mergesort",
+        "alg-quicksort",
+        "alg-heapsort"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "KT",
+        "CLRS-4"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-gr-lateness",
+      "name": "Exchange Comparator Strategy (Lateness / Ratio)",
+      "nodeType": "strategy",
+      "parentId": "ph-greedy-exchange",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Derives pairwise swap inequality f(a, b) < f(b, a) to obtain a total sorting order minimizing cost or lateness. Conceptually requires sorting by comparator key rather than a specific sorting algorithm (reference sorts listed in relatedTopics) (v1.2.3).",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "par-greedy"
+      ],
+      "relatedTopics": [
+        "alg-mergesort",
+        "alg-quicksort",
+        "alg-heapsort"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "KT",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-gr-regret",
+      "name": "Regret Greedy + Priority Queue",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-greedy-exchange",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Advanced",
+      "tracks": [
+        "competitive"
+      ],
+      "classificationRationale": "Commits tentatively while storing past decisions in a heap, swapping out the worst prior choice whenever a better incompatible option arrives.",
+      "dataStructures": [
+        "ds-binary-heap"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "par-greedy",
+        "ds-binary-heap"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [
+        "par-greedy",
+        "ds-binary-heap"
+      ],
+      "sourceRefs": [
+        "USACO",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-dp-patterns",
+      "name": "Dynamic Programming State Patterns",
+      "nodeType": "main_pattern",
+      "parentId": null,
+      "children": [
+        "ph-dp-push-pull",
+        "ph-dp-knapsack",
+        "ph-dp-lis",
+        "ph-dp-interval",
+        "ph-dp-grid",
+        "ph-dp-string-align",
+        "ph-dp-digit",
+        "ph-dp-tree",
+        "ph-dp-state-compression",
+        "ph-dp-path-recon"
+      ],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Broad DP state-design family root (canonicalTopicId cleared per H2 Option B because pat-state-compression-dp specifically represents compressed DP states, mapped below to ph-dp-state-compression).",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "par-dynamic-programming"
+      ],
+      "relatedTopics": [
+        "tech-memoization",
+        "tech-tabulation",
+        "cp-cht",
+        "cp-li-chao-tree",
+        "cp-dnc-dp",
+        "cp-slope-trick"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "KT",
+        "JE"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-dp-push-pull",
+      "name": "Push DP vs Pull DP Transitions",
+      "nodeType": "strategy",
+      "parentId": "ph-dp-patterns",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Implementation strategy contrasting pulling completed predecessors into dp[i] versus pushing dp[i] forward into reachable states.",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [
+        "tech-tabulation"
+      ],
+      "prerequisites": [
+        "par-dynamic-programming"
+      ],
+      "relatedTopics": [
+        "tech-matrix-exponentiation"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "USACO",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-dp-knapsack",
+      "name": "Knapsack DP Family",
+      "nodeType": "subpattern",
+      "parentId": "ph-dp-patterns",
+      "children": [
+        "ph-dp-knap-01",
+        "ph-dp-knap-unbounded",
+        "ph-dp-knap-bounded"
+      ],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Resource-constrained subset optimization tracking remaining capacity inside DP state.",
+      "dataStructures": [
+        "ds-matrix",
+        "ds-static-array"
+      ],
+      "algorithms": [],
+      "techniques": [
+        "tech-rolling-array"
+      ],
+      "prerequisites": [
+        "par-dynamic-programming"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO",
+        "KT"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-dp-knap-01",
+      "name": "0/1 Knapsack",
+      "nodeType": "variation",
+      "parentId": "ph-dp-knapsack",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Each item selected at most once; iterates capacity descending in 1D rolling-array optimization.",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [
+        "tech-rolling-array"
+      ],
+      "prerequisites": [
+        "par-dynamic-programming"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-dp-knap-unbounded",
+      "name": "Unbounded (Complete) Knapsack",
+      "nodeType": "variation",
+      "parentId": "ph-dp-knapsack",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Unlimited copies per item; iterates capacity ascending in 1D optimization (e.g., coin change).",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [
+        "tech-rolling-array"
+      ],
+      "prerequisites": [
+        "par-dynamic-programming"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-dp-knap-bounded",
+      "name": "Bounded Knapsack (Binary Splitting)",
+      "nodeType": "variation",
+      "parentId": "ph-dp-knapsack",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Advanced",
+      "tracks": [
+        "competitive"
+      ],
+      "classificationRationale": "Decomposes item multiplicity c into powers of 2 (1, 2, 4, …, rem) to reduce bounded knapsack to O(log c) 0/1 items.",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [
+        "tech-bit-manipulation"
+      ],
+      "prerequisites": [
+        "par-dynamic-programming"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CP-ALG"
+      ],
+      "verificationStatus": "needs_review",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-dp-lis",
+      "name": "Longest Increasing Subsequence (LIS)",
+      "nodeType": "subpattern",
+      "parentId": "ph-dp-patterns",
+      "children": [
+        "ph-dp-lis-binary-search"
+      ],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Tracks optimal subsequence tail states preserving strict or non-strict monotonicity across sequence positions.",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "par-dynamic-programming"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "JE"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-dp-lis-binary-search",
+      "name": "LIS + Patience Sorting (Binary Search)",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-dp-lis",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Maintains smallest possible tail values per length and updates via lower_bound to cut O(n²) LIS down to O(n log n).",
+      "dataStructures": [],
+      "algorithms": [
+        "alg-binary-search"
+      ],
+      "techniques": [],
+      "prerequisites": [
+        "par-dynamic-programming",
+        "alg-binary-search"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [
+        "par-dynamic-programming",
+        "alg-binary-search"
+      ],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-dp-interval",
+      "name": "Interval DP",
+      "nodeType": "subpattern",
+      "parentId": "ph-dp-patterns",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Evaluates dp[l][r] over expanding subinterval lengths by splitting at interior pivot k (matrix chain, optimal BST, merging stones).",
+      "dataStructures": [
+        "ds-matrix"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "par-dynamic-programming"
+      ],
+      "relatedTopics": [
+        "cp-knuth-dp"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "KT",
+        "JE",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-dp-grid",
+      "name": "Grid / Path DP",
+      "nodeType": "subpattern",
+      "parentId": "ph-dp-patterns",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Propagates optimal costs or path counts across DAG-ordered grid cells (e.g., right/down moves).",
+      "dataStructures": [
+        "ds-matrix"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "par-dynamic-programming",
+        "ds-matrix"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-dp-string-align",
+      "name": "Two-Sequence Alignment / Edit Distance DP",
+      "nodeType": "subpattern",
+      "parentId": "ph-dp-patterns",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Aligns prefixes of two strings (i, j) to compute edit distance, LCS, or weighted alignment.",
+      "dataStructures": [
+        "ds-matrix",
+        "ds-string"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "par-dynamic-programming"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "KT",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-dp-bitmask",
+      "name": "Bitmask DP (Subset State)",
+      "nodeType": "subpattern",
+      "parentId": "ph-dp-state-compression",
+      "children": [
+        "ph-dp-bitmask-sos"
+      ],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "competitive",
+        "core"
+      ],
+      "classificationRationale": "Encodes small subsets inside integer bitmasks for Hamiltonian path, matching, and assignment DP (links tech-bitmask-dp).",
+      "dataStructures": [],
+      "algorithms": [
+        "alg-hamiltonian-path"
+      ],
+      "techniques": [
+        "tech-bitmask-dp",
+        "tech-bit-manipulation"
+      ],
+      "prerequisites": [
+        "tech-bitmask-dp"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-dp-bitmask-sos",
+      "name": "Bitmask DP + SOS (Zeta / Möbius)",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-dp-bitmask",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Advanced",
+      "tracks": [
+        "competitive"
+      ],
+      "classificationRationale": "Replaces O(3^n) submask enumeration with dimension-by-dimension prefix sums over bits in O(n·2^n).",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [
+        "cp-sos-dp",
+        "tech-bitmask-dp"
+      ],
+      "prerequisites": [
+        "cp-sos-dp",
+        "tech-bitmask-dp"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [
+        "tech-bitmask-dp",
+        "cp-sos-dp"
+      ],
+      "sourceRefs": [
+        "USACO",
+        "CP-ALG"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-dp-digit",
+      "name": "Digit DP",
+      "nodeType": "subpattern",
+      "parentId": "ph-dp-patterns",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "competitive",
+        "core"
+      ],
+      "classificationRationale": "Builds numbers digit-by-digit with tight-bound and leading-zero flags to count constrained integers in [L, R].",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [
+        "tech-digit-dp"
+      ],
+      "prerequisites": [
+        "tech-digit-dp"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "USACO",
+        "CP-ALG"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-dp-tree",
+      "name": "Tree DP (Subtree States)",
+      "nodeType": "subpattern",
+      "parentId": "ph-dp-patterns",
+      "children": [
+        "ph-dp-rerooting"
+      ],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "competitive",
+        "core"
+      ],
+      "classificationRationale": "Computes optimal DP states bottom-up across parent-child subtree dependencies in rooted trees (narrowed per R2-A; all-roots rerooting separated into child variation ph-dp-rerooting).",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-tree-dfs",
+        "par-dynamic-programming"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "USACO",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-dp-profile",
+      "name": "Broken Profile / Tiling DP",
+      "nodeType": "subpattern",
+      "parentId": "ph-dp-state-compression",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Advanced",
+      "tracks": [
+        "competitive"
+      ],
+      "classificationRationale": "Sweeps cell-by-cell across narrow grids while encoding the jagged boundary occupancy contour as a bitmask.",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [
+        "cp-broken-profile-dp"
+      ],
+      "prerequisites": [
+        "cp-broken-profile-dp"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CP-ALG",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-query-decomp",
+      "name": "Advanced Range & Offline Query Patterns",
+      "nodeType": "main_pattern",
+      "parentId": null,
+      "children": [
+        "ph-dnc-bit-coord",
+        "ph-qd-kth-order",
+        "ph-qd-mos-window",
+        "ph-qd-offline-rollback"
+      ],
+      "canonicalTopicId": null,
+      "difficulty": "Advanced",
+      "tracks": [
+        "competitive"
+      ],
+      "classificationRationale": "Reorders queries, versions structures, or splits indices to answer complex subarray/path statistics efficiently.",
+      "dataStructures": [
+        "ads-segment-tree",
+        "ads-persistent-segtree",
+        "ads-wavelet-tree"
+      ],
+      "algorithms": [],
+      "techniques": [
+        "tech-offline-processing",
+        "tech-sqrt-decomposition"
+      ],
+      "prerequisites": [
+        "tech-offline-processing"
+      ],
+      "relatedTopics": [
+        "ds-sparse-table",
+        "ads-disjoint-sparse-table"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "CP-ALG",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-qd-kth-order",
+      "name": "Range K-th Smallest (Quantile Queries)",
+      "nodeType": "subpattern",
+      "parentId": "ph-query-decomp",
+      "children": [],
+      "canonicalTopicId": "cp-kth-order-range",
+      "difficulty": "Advanced",
+      "tracks": [
+        "competitive"
+      ],
+      "classificationRationale": "Answers online subarray order-statistic queries using alternative structures: prefix-versioned persistent segment trees, wavelet trees, or merge sort trees. Mandatory prerequisites are intentionally empty because all three structures are alternatives in prerequisiteAnyOf and coordinate compression is optional for value-domain variants.",
+      "dataStructures": [
+        "ads-persistent-segtree",
+        "ads-wavelet-tree",
+        "ds-merge-sort-tree"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [],
+      "relatedTopics": [
+        "tech-coordinate-compression"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [
+        [
+          "ads-persistent-segtree",
+          "ads-wavelet-tree",
+          "ds-merge-sort-tree"
+        ]
+      ],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-qd-mos-window",
+      "name": "Offline Query Reordering + Sqrt Window (Mo's)",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-query-decomp",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Advanced",
+      "tracks": [
+        "competitive"
+      ],
+      "classificationRationale": "Combines offline block-sorted query ordering with sliding-window pointer updates to answer range frequency/distinct queries in O((N+Q)√N).",
+      "dataStructures": [],
+      "algorithms": [
+        "cp-mos-algorithm"
+      ],
+      "techniques": [
+        "tech-sqrt-decomposition",
+        "tech-offline-processing"
+      ],
+      "prerequisites": [
+        "cp-mos-algorithm"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [
+        "tech-offline-processing",
+        "tech-sqrt-decomposition",
+        "pat-two-pointers"
+      ],
+      "sourceRefs": [
+        "CPH",
+        "CP-ALG",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-qd-offline-rollback",
+      "name": "Offline Time-Interval + Rollback DSU",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-query-decomp",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Advanced",
+      "tracks": [
+        "competitive"
+      ],
+      "classificationRationale": "Projects edge lifetimes onto a time segment tree traversed via DFS with undoable DSU to simulate deletions offline.",
+      "dataStructures": [
+        "ads-rollback-dsu",
+        "ads-segment-tree"
+      ],
+      "algorithms": [],
+      "techniques": [
+        "cp-dynamic-connectivity"
+      ],
+      "prerequisites": [
+        "cp-dynamic-connectivity"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [
+        "ads-rollback-dsu",
+        "ads-segment-tree",
+        "tech-offline-processing"
+      ],
+      "sourceRefs": [
+        "CP-ALG",
+        "CS166"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-bitwise",
+      "name": "Bitwise & Mask Patterns",
+      "nodeType": "main_pattern",
+      "parentId": null,
+      "children": [
+        "ph-bit-xor-cancel",
+        "ph-bit-per-bit",
+        "ph-bit-submask",
+        "ph-bit-max-xor"
+      ],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "competitive",
+        "core"
+      ],
+      "classificationRationale": "Exploits independent bit positions, self-inverse XOR cancellation, and word-level parallelism across arrays, strings, and graphs.",
+      "dataStructures": [
+        "ds-bit-array",
+        "ds-binary-trie",
+        "cp-xor-basis"
+      ],
+      "algorithms": [],
+      "techniques": [
+        "tech-bit-manipulation"
+      ],
+      "prerequisites": [
+        "tech-bit-manipulation"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "CP-ALG"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-bit-xor-cancel",
+      "name": "XOR Cancellation & Prefix XOR",
+      "nodeType": "subpattern",
+      "parentId": "ph-bitwise",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Uses x ⊕ x = 0 to cancel paired duplicates, find missing elements, or query subarray XORs in O(1).",
+      "dataStructures": [
+        "ds-static-array"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "tech-bit-manipulation"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "CP-ALG"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-bit-per-bit",
+      "name": "Per-Bit Independence Aggregation",
+      "nodeType": "strategy",
+      "parentId": "ph-bitwise",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "competitive",
+        "core"
+      ],
+      "classificationRationale": "Evaluates bitwise AND/OR/XOR sums independently across each bit position (0..30/60) to avoid quadratic pair loops.",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "tech-bit-manipulation"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-bit-submask",
+      "name": "Submask Enumeration",
+      "nodeType": "subpattern",
+      "parentId": "ph-bitwise",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "competitive"
+      ],
+      "classificationRationale": "Iterates strictly through all submasks s = (s - 1) & m of every mask in O(3^n) total operations.",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "tech-bit-manipulation"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "CP-ALG"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-bit-max-xor",
+      "name": "Max-XOR Selection (MSB-to-LSB Greedy)",
+      "nodeType": "subpattern",
+      "parentId": "ph-bitwise",
+      "children": [
+        "ph-bit-max-pair-xor",
+        "ph-bit-max-subset-xor"
+      ],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core",
+        "competitive"
+      ],
+      "classificationRationale": "Selects bits greedily from most significant to least significant to maximize XOR; distinct alternative implementations handle pair XOR (Binary Trie) vs subset XOR (XOR Basis). Retains canonicalTopicId: null because Master Taxonomy v1.1 has no Max-XOR pattern topic.",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "tech-bit-manipulation",
+        "par-greedy"
+      ],
+      "relatedTopics": [
+        "ds-binary-trie",
+        "cp-xor-basis"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "USACO"
+      ],
+      "verificationStatus": "needs_review",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-exhaustive-search",
+      "name": "Exhaustive & Split-Space Search",
+      "nodeType": "main_pattern",
+      "parentId": null,
+      "children": [
+        "ph-backtracking",
+        "ph-bt-mitm"
+      ],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "competitive",
+        "core"
+      ],
+      "classificationRationale": "Unified family for exploring combinatorial search spaces via recursive pruning (Backtracking) or half-space splitting (Meet in the Middle) (H3 Option B).",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "par-brute-force"
+      ],
+      "relatedTopics": [
+        "par-backtracking",
+        "par-meet-in-the-middle"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "JE",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-dp-state-compression",
+      "name": "State-Compression DP (Bitmask / Profile)",
+      "nodeType": "subpattern",
+      "parentId": "ph-dp-patterns",
+      "children": [
+        "ph-dp-bitmask",
+        "ph-dp-profile"
+      ],
+      "canonicalTopicId": "pat-state-compression-dp",
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Compactly encodes subset, boundary, or multi-dimensional discrete state configurations inside integer bitmasks or rolling profiles. Note: Master Taxonomy v1.1 titles canonical pat-state-compression-dp as 'Multi-Dimensional State Transition DP' (queued for v1.2 rename/clarification).",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [
+        "tech-bitmask-dp",
+        "cp-broken-profile-dp"
+      ],
+      "prerequisites": [
+        "par-dynamic-programming"
+      ],
+      "relatedTopics": [
+        "tech-bit-manipulation",
+        "tech-rolling-array"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-int-scheduling",
+      "name": "Non-Overlapping Interval Scheduling",
+      "nodeType": "subpattern",
+      "parentId": "ph-intervals",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Selects a maximum-cardinality subset of mutually compatible intervals by sorting on finish time (greedy stays-ahead proof; distinct from start-sorted Interval Merging) (C6). Preserves par-greedy; any O(n log n) comparison sort suffices (alternatives in prerequisiteAnyOf).",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "par-greedy"
+      ],
+      "relatedTopics": [
+        "pat-exchange-argument"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "KT",
+        "CLRS-4"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [
+        [
+          "alg-mergesort",
+          "alg-quicksort",
+          "alg-heapsort"
+        ]
+      ],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-int-partitioning",
+      "name": "Minimum Concurrent Rooms / Partitioning",
+      "nodeType": "subpattern",
+      "parentId": "ph-intervals",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Assigns intervals to the fewest conflict-free tracks/rooms by tracking earliest-ending active room via a min-heap or endpoint sweep (C6). Conceptually requires sorting by start time rather than a specific sorting algorithm (reference sorts listed in relatedTopics) (v1.2.3).",
+      "dataStructures": [
+        "ds-binary-heap"
+      ],
+      "algorithms": [],
+      "techniques": [
+        "tech-sweep-line"
+      ],
+      "prerequisites": [
+        "ds-binary-heap"
+      ],
+      "relatedTopics": [
+        "alg-mergesort",
+        "alg-quicksort",
+        "alg-heapsort"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "KT",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-int-weighted-dp",
+      "name": "Weighted Interval Scheduling (DP + Binary Search)",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-intervals",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Combines finish-time sorting, DP transition over pick/skip choices, and binary search to find the latest compatible prior interval (C6). Conceptually requires sorting by finish time rather than a specific sorting algorithm (reference sorts listed in relatedTopics) (v1.2.3).",
+      "dataStructures": [],
+      "algorithms": [
+        "alg-binary-search"
+      ],
+      "techniques": [],
+      "prerequisites": [
+        "par-dynamic-programming",
+        "alg-binary-search"
+      ],
+      "relatedTopics": [
+        "alg-mergesort",
+        "alg-quicksort",
+        "alg-heapsort"
+      ],
+      "hybridComponents": [
+        "par-dynamic-programming",
+        "alg-binary-search"
+      ],
+      "sourceRefs": [
+        "KT",
+        "JE"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-gm-functional-jump",
+      "name": "K-Step Functional Jumps (Binary Lifting)",
+      "nodeType": "variation",
+      "parentId": "ph-gm-functional-decomp",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "competitive",
+        "core"
+      ],
+      "classificationRationale": "Precomputes 2^j-th successor pointers on out-degree-1 graphs to answer arbitrary k-step queries in O(log k) time (C7).",
+      "dataStructures": [
+        "cp-functional-graph"
+      ],
+      "algorithms": [
+        "alg-binary-lifting"
+      ],
+      "techniques": [],
+      "prerequisites": [
+        "cp-functional-graph",
+        "alg-binary-lifting"
+      ],
+      "relatedTopics": [
+        "pat-fast-slow-pointers"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-sw-non-shrinking",
+      "name": "Non-Shrinking Max-Length Window",
+      "nodeType": "strategy",
+      "parentId": "ph-sw-variable-size",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "When seeking only the maximum valid window length, slides left pointer by 1 rather than shrinking in a while-loop so window size never decreases.",
+      "dataStructures": [
+        "ds-static-array"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-sliding-window"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "USACO"
+      ],
+      "verificationStatus": "needs_review",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-fs-palindrome-list",
+      "name": "Midpoint + In-Place Reversal (List)",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-fast-slow",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Finds linked-list midpoint with fast/slow pointers and reverses the second half in place for O(1)-space palindrome checking or reordering.",
+      "dataStructures": [
+        "ds-singly-linked-list"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-fast-slow-pointers",
+        "pat-in-place-reversal"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [
+        "pat-fast-slow-pointers",
+        "pat-in-place-reversal"
+      ],
+      "sourceRefs": [
+        "ODS"
+      ],
+      "verificationStatus": "needs_review",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-ipl-dummy-sentinel",
+      "name": "Dummy Sentinel Node Strategy",
+      "nodeType": "strategy",
+      "parentId": "ph-in-place-linear",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Prepends a synthetic sentinel node before head to eliminate special-case branching during linked-list deletion, insertion, or merge rewiring.",
+      "dataStructures": [
+        "ds-singly-linked-list"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "ds-singly-linked-list"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "ODS",
+        "SW-4"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-pd-prefix-suffix",
+      "name": "Prefix / Suffix Decomposition",
+      "nodeType": "subpattern",
+      "parentId": "ph-prefix-diff",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Pairs forward prefix aggregates with backward suffix aggregates to combine all elements except index i without requiring division or inverses.",
+      "dataStructures": [
+        "ds-static-array"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-prefix-sum"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "USACO",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-pd-2d-diff",
+      "name": "2D Difference Array",
+      "nodeType": "variation",
+      "parentId": "ph-pd-diff-array",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Applies four inclusion-exclusion corner deltas to record arbitrary axis-aligned rectangle updates in O(1), materialized via a 2D prefix sum.",
+      "dataStructures": [
+        "ds-matrix"
+      ],
+      "algorithms": [],
+      "techniques": [
+        "tech-inclusion-exclusion"
+      ],
+      "prerequisites": [
+        "pat-prefix-sum",
+        "ds-matrix"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "USACO",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-pd-tree-diff",
+      "name": "Tree Prefix Sum / Difference on Trees",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-prefix-diff",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Advanced",
+      "tracks": [
+        "competitive",
+        "core"
+      ],
+      "classificationRationale": "Applies node or edge difference deltas on tree paths using LCA cancellation (+v at u, +v at v, -v at lca, -v at parent[lca]) aggregated bottom-up via tree DFS; LCA may be computed via binary lifting, Euler tour + RMQ, or Tarjan's offline LCA (NEW-01).",
+      "dataStructures": [
+        "ds-n-ary-tree"
+      ],
+      "algorithms": [
+        "alg-binary-lifting",
+        "alg-lca-euler-rmq",
+        "alg-tarjan-offline-lca",
+        "alg-dfs"
+      ],
+      "techniques": [],
+      "prerequisites": [
+        "pat-prefix-sum",
+        "pat-tree-dfs"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [
+        "pat-prefix-sum",
+        "pat-tree-dfs"
+      ],
+      "sourceRefs": [
+        "USACO",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [
+        [
+          "alg-binary-lifting",
+          "alg-lca-euler-rmq",
+          "alg-tarjan-offline-lca"
+        ]
+      ],
+      "hybridComponentAnyOf": [
+        [
+          "alg-binary-lifting",
+          "alg-lca-euler-rmq",
+          "alg-tarjan-offline-lca"
+        ]
+      ]
+    },
+    {
+      "id": "ph-mono-greedy-budget",
+      "name": "Greedy Monotonic Stack + Remaining Budget",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-monotonic",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Maintains a lexicographically optimal prefix in a monotonic stack while tracking remaining deletions/counts so popping never exhausts required choices.",
+      "dataStructures": [
+        "ds-stack",
+        "ds-string"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-monotonic-stack",
+        "par-greedy"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [
+        "pat-monotonic-stack",
+        "par-greedy"
+      ],
+      "sourceRefs": [
+        "USACO",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-mono-2d-matrix",
+      "name": "2D Binary Matrix → Histogram Reduction",
+      "nodeType": "variation",
+      "parentId": "ph-mono-span",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Advanced",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Accumulates consecutive vertical heights row-by-row to reduce maximal rectangle queries in binary matrices to repeated 1D histogram monotonic-stack passes.",
+      "dataStructures": [
+        "ds-matrix",
+        "ds-stack"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-monotonic-stack",
+        "ds-matrix"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-bs-rotated",
+      "name": "Piecewise Monotonic Search (Rotated / Bitonic)",
+      "nodeType": "subpattern",
+      "parentId": "ph-bs-answer",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Identifies which half of a rotated-sorted or bitonic array remains monotonic at midpoint to preserve O(log n) search without global sorting.",
+      "dataStructures": [
+        "ds-static-array"
+      ],
+      "algorithms": [
+        "alg-binary-search"
+      ],
+      "techniques": [],
+      "prerequisites": [
+        "alg-binary-search"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [],
+      "verificationStatus": "needs_review",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-bs-continuous",
+      "name": "Continuous / Floating-Point Binary Search",
+      "nodeType": "variation",
+      "parentId": "ph-bs-answer",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Searches real-valued monotonic domains using a fixed iteration cap (e.g., 60–100 iterations) rather than epsilon loops to guarantee termination and precision.",
+      "dataStructures": [],
+      "algorithms": [
+        "alg-binary-search"
+      ],
+      "techniques": [],
+      "prerequisites": [
+        "alg-binary-search"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-tree-diameter",
+      "name": "Tree Diameter (Double-BFS / Two-Max DFS)",
+      "nodeType": "subpattern",
+      "parentId": "ph-tree-dfs",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Computes the longest simple path in an unweighted or positive-weight tree via two BFS/DFS passes or combining the two deepest child branches per node.",
+      "dataStructures": [
+        "ds-n-ary-tree"
+      ],
+      "algorithms": [
+        "alg-bfs",
+        "alg-dfs"
+      ],
+      "techniques": [],
+      "prerequisites": [
+        "pat-tree-dfs"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH",
+        "USACO"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-gm-bipartite-color",
+      "name": "Bipartite 2-Coloring Check",
+      "nodeType": "subpattern",
+      "parentId": "ph-graph-modeling",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Assigns alternating two-colors during BFS/DFS to detect odd-length cycles and partition vertices into two conflict-free sets.",
+      "dataStructures": [
+        "ds-adjacency-list"
+      ],
+      "algorithms": [
+        "alg-bfs",
+        "alg-dfs"
+      ],
+      "techniques": [],
+      "prerequisites": [
+        "alg-bfs"
+      ],
+      "relatedTopics": [
+        "alg-kuhn"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CLRS-4",
+        "KT"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-gm-topo-dag-dp",
+      "name": "Topological Order + DAG DP",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-graph-modeling",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Computes topological ordering (Kahn's or DFS) first so DP state transitions over directed edges process dependencies strictly in order.",
+      "dataStructures": [],
+      "algorithms": [
+        "alg-topological-sort",
+        "alg-dp-on-dag"
+      ],
+      "techniques": [],
+      "prerequisites": [
+        "alg-topological-sort",
+        "par-dynamic-programming"
+      ],
+      "relatedTopics": [
+        "alg-tarjan-scc",
+        "alg-kosaraju-scc"
+      ],
+      "hybridComponents": [
+        "alg-topological-sort",
+        "par-dynamic-programming"
+      ],
+      "sourceRefs": [
+        "CLRS-4",
+        "CPH"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-bt-dup-skip",
+      "name": "Sorted Duplicate-Skipping Strategy",
+      "nodeType": "strategy",
+      "parentId": "ph-backtracking",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Sorts candidates upfront and skips equal adjacent choices at the same recursion depth (i > start && a[i] == a[i-1]) to eliminate duplicate combinations/permutations. Conceptually requires sorting by value rather than a specific sorting algorithm (reference sorts listed in relatedTopics) (v1.2.3).",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "par-backtracking"
+      ],
+      "relatedTopics": [
+        "alg-mergesort",
+        "alg-quicksort",
+        "alg-heapsort"
+      ],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CPH"
+      ],
+      "verificationStatus": "needs_review",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-dp-path-recon",
+      "name": "DP with Path Reconstruction",
+      "nodeType": "strategy",
+      "parentId": "ph-dp-patterns",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Records winning predecessor/choice pointers alongside optimal DP values to reconstruct the actual optimal sequence or subset rather than only its score.",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "par-dynamic-programming"
+      ],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "CLRS-4",
+        "JE"
+      ],
+      "verificationStatus": "verified",
+      "prerequisiteAnyOf": [],
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-bit-max-pair-xor",
+      "name": "Max Pair XOR via Binary Trie",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-bit-max-xor",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Intermediate",
+      "tracks": [
+        "core",
+        "competitive"
+      ],
+      "classificationRationale": "Combines MSB-to-LSB greedy bit selection with a bitwise trie to query the element maximizing pairwise XOR in O(B) per element (R4 Option B: conservative needs_review).",
+      "dataStructures": [
+        "ds-binary-trie"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "ds-binary-trie",
+        "par-greedy"
+      ],
+      "prerequisiteAnyOf": [],
+      "relatedTopics": [],
+      "hybridComponents": [
+        "par-greedy",
+        "ds-binary-trie"
+      ],
+      "sourceRefs": [
+        "USACO"
+      ],
+      "verificationStatus": "needs_review",
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-bit-max-subset-xor",
+      "name": "Max Subset XOR via Linear Basis",
+      "nodeType": "hybrid_technique",
+      "parentId": "ph-bit-max-xor",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Advanced",
+      "tracks": [
+        "competitive"
+      ],
+      "classificationRationale": "Combines MSB-to-LSB greedy bit selection with a GF(2) XOR linear basis to compute the maximum XOR achievable by any subset (NEW-07: weak CP-ALG link removed; USACO only, needs_review).",
+      "dataStructures": [
+        "cp-xor-basis"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "cp-xor-basis",
+        "par-greedy"
+      ],
+      "prerequisiteAnyOf": [],
+      "relatedTopics": [],
+      "hybridComponents": [
+        "par-greedy",
+        "cp-xor-basis"
+      ],
+      "sourceRefs": [
+        "USACO"
+      ],
+      "verificationStatus": "needs_review",
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-tp-fixed-offset-list",
+      "name": "K-th-from-End / Fixed-Offset Lead-Lag Pointers",
+      "nodeType": "variation",
+      "parentId": "ph-tp-same-direction",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Beginner",
+      "tracks": [
+        "core"
+      ],
+      "classificationRationale": "Advances a lead pointer k steps ahead before moving both pointers at equal 1x speed to locate the k-th node from the end in one pass (R1 Option A: distinct from 1x/2x relative speed).",
+      "dataStructures": [
+        "ds-singly-linked-list"
+      ],
+      "algorithms": [],
+      "techniques": [],
+      "prerequisites": [
+        "pat-two-pointers",
+        "ds-singly-linked-list"
+      ],
+      "prerequisiteAnyOf": [],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "ODS"
+      ],
+      "verificationStatus": "needs_review",
+      "hybridComponentAnyOf": []
+    },
+    {
+      "id": "ph-dp-rerooting",
+      "name": "Rerooting Tree DP (All-Roots)",
+      "nodeType": "variation",
+      "parentId": "ph-dp-tree",
+      "children": [],
+      "canonicalTopicId": null,
+      "difficulty": "Advanced",
+      "tracks": [
+        "competitive",
+        "core"
+      ],
+      "classificationRationale": "Extends bottom-up subtree DP with a second top-down pass moving the virtual root across every edge to answer tree-wide queries for all roots (R2-A; NEW-06: unrelated CP-ALG link removed, USACO gold/all-roots only, needs_review until 2nd independent source verified).",
+      "dataStructures": [],
+      "algorithms": [],
+      "techniques": [
+        "tech-rerooting-dp"
+      ],
+      "prerequisites": [
+        "pat-tree-dfs",
+        "par-dynamic-programming",
+        "tech-rerooting-dp"
+      ],
+      "prerequisiteAnyOf": [],
+      "relatedTopics": [],
+      "hybridComponents": [],
+      "sourceRefs": [
+        "USACO"
+      ],
+      "verificationStatus": "needs_review",
+      "hybridComponentAnyOf": []
+    }
+  ]
+}

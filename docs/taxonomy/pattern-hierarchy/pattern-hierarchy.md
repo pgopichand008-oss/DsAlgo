@@ -1,0 +1,1032 @@
+# DsAlgo — Hierarchical Problem-Solving Pattern Architecture (v1.2.3)
+
+> **Status:** v1.2.3 — Removes artificial sorting-algorithm `prerequisiteAnyOf` groups from 5 nodes (sorting algorithms recorded in `relatedTopics` instead; Master Taxonomy v1.1 untouched; `19`-field schema unchanged).
+> 
+> **Synchronization:** Generated directly from [`pattern-hierarchy.json`](./pattern-hierarchy.json) (`schemaVersion: 1.2.3`) with **complete structural + metadata parity** (`id`, `name`, `parentId`, `children`, `canonicalTopicId`, and all populated metadata fields).
+
+## Summary Statistics
+
+- **Total hierarchy nodes:** **124** (**124/124** v1.2.2 node IDs preserved; **120/120** v1.1 IDs preserved)
+- **Main patterns (`main_pattern`):** **18** *(includes `ph-exhaustive-search`, replacing `ph-backtracking` as root in H3)*
+- **Subpatterns (`subpattern`):** **49**
+- **Variations (`variation`):** **17**
+- **Strategies (`strategy`):** **14**
+- **Hybrid techniques (`hybrid_technique`):** **26**
+- **Existing v1.1 canonical `pattern` coverage:** **23/23 (100%)**
+- **Difficulty:** Beginner **33**, Intermediate **72**, Advanced **19**
+- **Tracks (multi-label):** `core` **110**, `competitive` **32**
+- **Verification Status (Strengthened D8):** `verified` **100**, `needs_review` **24**
+- **Reviewed empty `prerequisites`:** **4** (`ph-gm-layered`, `ph-int-merge`, `ph-intervals`, `ph-qd-kth-order` — alternatives modeled via `prerequisiteAnyOf`)
+
+---
+
+## Complete Pattern Tree
+
+### Two Pointers (`ph-two-pointers`)
+
+- **Type:** `main_pattern` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `verified`
+- **Parent:** *root* · **Canonical:** `pat-two-pointers` · **Children:** `ph-tp-opposite-ends`, `ph-tp-same-direction`, `ph-tp-two-sequence`, `ph-tp-three-way-partition`
+- **Rationale:** Core cross-sequence mental model coordinating two indices to eliminate nested scans over ordered or linear data.
+- **Data Structures:** `ds-static-array`, `ds-dynamic-array`, `ds-string`, `ds-singly-linked-list`
+- **Prerequisites:** `ds-static-array`
+- **Related Topics:** `pat-sliding-window`, `pat-fast-slow-pointers`
+- **Sources:** `CPH`, `USACO`
+
+  - **Opposite-Ends Convergence** (`ph-tp-opposite-ends`)
+    - **Type:** `subpattern` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-two-pointers` · **Canonical:** none · **Children:** `ph-tp-sorted-pair-sum`, `ph-tp-boundary-greedy-shrink`
+    - **Rationale:** Distinct structural shape advancing left and right pointers inward using a monotonic elimination condition.
+    - **Data Structures:** `ds-static-array`, `ds-string`
+    - **Prerequisites:** `pat-two-pointers`
+    - **Sources:** `CPH`, `USACO`
+    - **Sorted Pair / K-Sum Reduction** (`ph-tp-sorted-pair-sum`)
+      - **Type:** `variation` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `verified`
+      - **Parent:** `ph-tp-opposite-ends` · **Canonical:** none · **Children:** leaf
+      - **Rationale:** Parameterizes opposite-ends convergence to match a target sum (2-Sum sorted, nested loops for 3-Sum/4-Sum). Often operates on already-sorted input; sorting is optional preprocessing (v1.2.2).
+      - **Data Structures:** `ds-static-array`
+      - **Prerequisites:** `pat-two-pointers`
+      - **Sources:** `CPH`, `USACO`
+    - **Move-Limiting-Side Strategy** (`ph-tp-boundary-greedy-shrink`)
+      - **Type:** `strategy` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `needs_review`
+      - **Parent:** `ph-tp-opposite-ends` · **Canonical:** none · **Children:** leaf
+      - **Rationale:** Operational rule eliminating whichever endpoint limits the objective (e.g., shorter vertical boundary) to preserve global optimality.
+      - **Data Structures:** `ds-static-array`
+      - **Prerequisites:** `pat-two-pointers`
+      - **Related Topics:** `par-greedy`
+      - **Sources:** `CPH`
+  - **Same-Direction Reader / Writer** (`ph-tp-same-direction`)
+    - **Type:** `subpattern` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-two-pointers` · **Canonical:** none · **Children:** `ph-tp-fixed-offset-list`
+    - **Rationale:** Separates scanning index from committed-write index to deduplicate, filter, or compact sequences in place.
+    - **Data Structures:** `ds-static-array`, `ds-dynamic-array`
+    - **Prerequisites:** `pat-two-pointers`
+    - **Sources:** `USACO`, `CPH`
+    - **K-th-from-End / Fixed-Offset Lead-Lag Pointers** (`ph-tp-fixed-offset-list`)
+      - **Type:** `variation` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `needs_review`
+      - **Parent:** `ph-tp-same-direction` · **Canonical:** none · **Children:** leaf
+      - **Rationale:** Advances a lead pointer k steps ahead before moving both pointers at equal 1x speed to locate the k-th node from the end in one pass (R1 Option A: distinct from 1x/2x relative speed).
+      - **Data Structures:** `ds-singly-linked-list`
+      - **Prerequisites:** `pat-two-pointers`, `ds-singly-linked-list`
+      - **Sources:** `ODS`
+  - **Parallel Two-Sequence Merge Walk** (`ph-tp-two-sequence`)
+    - **Type:** `subpattern` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-two-pointers` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Advances independent pointers across two already-sorted sequences to merge, intersect, or diff them linearly (related to the merge subroutine inside Merge Sort, not requiring it) (v1.2.2).
+    - **Data Structures:** `ds-static-array`, `ds-singly-linked-list`
+    - **Prerequisites:** `pat-two-pointers`
+    - **Related Topics:** `alg-mergesort`
+    - **Sources:** `CLRS-4`, `SW-4`
+  - **Three-Way Partitioning (Dutch National Flag)** (`ph-tp-three-way-partition`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `needs_review`
+    - **Parent:** `ph-two-pointers` · **Canonical:** `pat-dutch-national-flag` · **Children:** leaf
+    - **Rationale:** Extends two-pointer region boundaries to three regions (low/equal/high) in a single in-place pass.
+    - **Data Structures:** `ds-static-array`
+    - **Algorithms:** `alg-3way-quicksort`
+    - **Prerequisites:** `pat-two-pointers`
+    - **Related Topics:** `alg-3way-quicksort`
+    - **Sources:** `SW-4`
+
+### Sliding Window (`ph-sliding-window`)
+
+- **Type:** `main_pattern` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `verified`
+- **Parent:** *root* · **Canonical:** `pat-sliding-window` · **Children:** `ph-sw-fixed-size`, `ph-sw-variable-size`, `ph-sw-hash-map`, `ph-sw-mono-queue`, `ph-sw-two-heaps`
+- **Rationale:** Maintains incremental aggregate state over a moving contiguous subarray or substring without recomputing from scratch.
+- **Data Structures:** `ds-static-array`, `ds-dynamic-array`, `ds-string`
+- **Prerequisites:** `pat-two-pointers`
+- **Related Topics:** `pat-prefix-sum`, `pat-monotonic-queue`
+- **Sources:** `CPH`, `USACO`
+
+  - **Fixed-Size Window** (`ph-sw-fixed-size`)
+    - **Type:** `subpattern` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-sliding-window` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Slides a constant-length span k adding one incoming element and removing one outgoing element per step.
+    - **Data Structures:** `ds-static-array`, `ds-string`
+    - **Prerequisites:** `pat-sliding-window`
+    - **Sources:** `CPH`, `USACO`
+  - **Variable-Size (Shrinkable) Window** (`ph-sw-variable-size`)
+    - **Type:** `subpattern` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-sliding-window` · **Canonical:** none · **Children:** `ph-sw-at-most-k`, `ph-sw-non-shrinking`
+    - **Rationale:** Expands right bound greedily and shrinks left bound whenever validity or optimality permits.
+    - **Data Structures:** `ds-static-array`, `ds-string`
+    - **Prerequisites:** `pat-sliding-window`
+    - **Sources:** `CPH`, `USACO`
+    - **Exact-K via At-Most-K Difference** (`ph-sw-at-most-k`)
+      - **Type:** `variation` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `needs_review`
+      - **Parent:** `ph-sw-variable-size` · **Canonical:** none · **Children:** leaf
+      - **Rationale:** Transforms non-monotonic exact-k counting into atMost(k) minus atMost(k - 1) where window validity is monotonic.
+      - **Data Structures:** `ds-static-array`, `ds-hash-table`
+      - **Prerequisites:** `pat-sliding-window`
+      - **Sources:** `USACO`
+    - **Non-Shrinking Max-Length Window** (`ph-sw-non-shrinking`)
+      - **Type:** `strategy` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `needs_review`
+      - **Parent:** `ph-sw-variable-size` · **Canonical:** none · **Children:** leaf
+      - **Rationale:** When seeking only the maximum valid window length, slides left pointer by 1 rather than shrinking in a while-loop so window size never decreases.
+      - **Data Structures:** `ds-static-array`
+      - **Prerequisites:** `pat-sliding-window`
+      - **Sources:** `USACO`
+  - **Sliding Window + Frequency Hash Map** (`ph-sw-hash-map`)
+    - **Type:** `hybrid_technique` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-sliding-window` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Combines contiguous window pointers with hash-counted frequencies to track distinct characters, anagrams, or covering substrings.
+    - **Data Structures:** `ds-hash-table`, `ds-string`
+    - **Prerequisites:** `pat-sliding-window`, `ds-hash-table`
+    - **Combines:** `pat-sliding-window`, `ds-hash-table`
+    - **Sources:** `CPH`, `USACO`
+  - **Sliding Window + Monotonic Queue** (`ph-sw-mono-queue`)
+    - **Type:** `hybrid_technique` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-sliding-window` · **Canonical:** `pat-monotonic-queue` · **Children:** leaf
+    - **Rationale:** Pairs a moving window with a monotonic deque invariant to query window min/max in O(1) amortized time.
+    - **Data Structures:** `ds-deque`, `ds-min-queue`
+    - **Techniques:** `tech-amortized-analysis`
+    - **Prerequisites:** `pat-sliding-window`, `ds-deque`
+    - **Combines:** `pat-sliding-window`, `ds-deque`
+    - **Sources:** `CPH`, `CP-ALG`
+  - **Sliding Window + Two Heaps** (`ph-sw-two-heaps`)
+    - **Type:** `hybrid_technique` · **Difficulty:** Advanced · **Tracks:** `competitive`, `core` · **Status:** `needs_review`
+    - **Parent:** `ph-sliding-window` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Combines fixed-size window eviction with balanced dual heaps (using lazy deletion) to emit streaming window medians.
+    - **Data Structures:** `ds-binary-heap`
+    - **Prerequisites:** `pat-sliding-window`, `pat-two-heaps`
+    - **Combines:** `pat-sliding-window`, `pat-two-heaps`
+    - **Sources:** `CS166`
+
+### Fast & Slow Pointers (`ph-fast-slow`)
+
+- **Type:** `main_pattern` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `needs_review`
+- **Parent:** *root* · **Canonical:** `pat-fast-slow-pointers` · **Children:** `ph-fs-midpoint`, `ph-fs-cycle-detect`, `ph-fs-palindrome-list`
+- **Rationale:** Uses two references advancing at differing speeds (typically 1x vs 2x) across linear chains or functional sequences.
+- **Data Structures:** `ds-singly-linked-list`, `ds-circular-linked-list`, `cp-functional-graph`
+- **Algorithms:** `alg-floyd-cycle`
+- **Prerequisites:** `ds-singly-linked-list`
+- **Related Topics:** `pat-two-pointers`
+- **Sources:** `CP-ALG`
+
+  - **Midpoint Discovery (1x / 2x Speed)** (`ph-fs-midpoint`)
+    - **Type:** `subpattern` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `needs_review`
+    - **Parent:** `ph-fast-slow` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Advances slow (1x) and fast (2x) pointers to reach the center of a singly linked list in one pass without precomputing length (narrowed per R1-A; fixed-offset k-th-from-end separated under Same-Direction Two Pointers).
+    - **Data Structures:** `ds-singly-linked-list`
+    - **Prerequisites:** `ds-singly-linked-list`
+    - **Sources:** `ODS`
+  - **Cycle Detection & Entry Point** (`ph-fs-cycle-detect`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-fast-slow` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Applies relative-speed convergence (implemented by Floyd's or Brent's algorithm) to detect cycles and locate their entry node.
+    - **Data Structures:** `ds-singly-linked-list`, `cp-functional-graph`
+    - **Algorithms:** `alg-floyd-cycle`
+    - **Prerequisites:** `pat-fast-slow-pointers`
+    - **Related Topics:** `alg-floyd-cycle`
+    - **Sources:** `CP-ALG`, `CPH`
+  - **Midpoint + In-Place Reversal (List)** (`ph-fs-palindrome-list`)
+    - **Type:** `hybrid_technique` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `needs_review`
+    - **Parent:** `ph-fast-slow` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Finds linked-list midpoint with fast/slow pointers and reverses the second half in place for O(1)-space palindrome checking or reordering.
+    - **Data Structures:** `ds-singly-linked-list`
+    - **Prerequisites:** `pat-fast-slow-pointers`, `pat-in-place-reversal`
+    - **Combines:** `pat-fast-slow-pointers`, `pat-in-place-reversal`
+    - **Sources:** `ODS`
+
+### In-Place Linked-List Pointer Rewiring (`ph-in-place-linear`)
+
+- **Type:** `main_pattern` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `needs_review`
+- **Parent:** *root* · **Canonical:** `pat-in-place-reversal` · **Children:** `ph-ipl-full-reversal`, `ph-ipl-dummy-sentinel`
+- **Rationale:** Mutates linked-list next/previous pointers directly in O(1) auxiliary space without duplicating nodes. Narrowed in v1.1 (C1) to exclude array Cyclic Placement.
+- **Data Structures:** `ds-singly-linked-list`, `ds-doubly-linked-list`
+- **Prerequisites:** `ds-singly-linked-list`
+- **Sources:** `ODS`
+
+  - **Full & Sublist Pointer Rewiring** (`ph-ipl-full-reversal`)
+    - **Type:** `subpattern` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `needs_review`
+    - **Parent:** `ph-in-place-linear` · **Canonical:** none · **Children:** `ph-ipl-k-group`
+    - **Rationale:** Iteratively redirects next pointers across a list or bounded [L, R] subrange using prev/curr/next cursors.
+    - **Data Structures:** `ds-singly-linked-list`
+    - **Prerequisites:** `ds-singly-linked-list`
+    - **Sources:** `ODS`
+    - **K-Group Chunk Reversal** (`ph-ipl-k-group`)
+      - **Type:** `variation` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `needs_review`
+      - **Parent:** `ph-ipl-full-reversal` · **Canonical:** none · **Children:** leaf
+      - **Rationale:** Applies sublist pointer reversal repeatedly to consecutive fixed-size blocks of length k, splicing chunk boundaries.
+      - **Data Structures:** `ds-singly-linked-list`
+      - **Prerequisites:** `pat-in-place-reversal`
+      - **Sources:** `ODS`
+  - **Dummy Sentinel Node Strategy** (`ph-ipl-dummy-sentinel`)
+    - **Type:** `strategy` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-in-place-linear` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Prepends a synthetic sentinel node before head to eliminate special-case branching during linked-list deletion, insertion, or merge rewiring.
+    - **Data Structures:** `ds-singly-linked-list`
+    - **Prerequisites:** `ds-singly-linked-list`
+    - **Sources:** `ODS`, `SW-4`
+
+### Prefix Sum & Difference Array (`ph-prefix-diff`)
+
+- **Type:** `main_pattern` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `verified`
+- **Parent:** *root* · **Canonical:** `pat-prefix-sum` · **Children:** `ph-pd-1d-prefix`, `ph-pd-diff-array`, `ph-pd-prefix-hash`, `ph-pd-prefix-bit`, `ph-pd-prefix-suffix`, `ph-pd-tree-diff`
+- **Rationale:** Unified family (H1 Option A) contrasting dual operators: Prefix Sum (cumulative integral for static queries) and Difference Array (discrete derivative for offline range updates), plus Prefix/Suffix decomposition.
+- **Data Structures:** `ds-static-array`, `ds-matrix`
+- **Prerequisites:** `ds-static-array`
+- **Related Topics:** `ads-fenwick-tree`, `pat-hash-lookup`
+- **Sources:** `USACO`, `CPH`
+
+  - **1D Prefix Aggregates (Sum / XOR / Product)** (`ph-pd-1d-prefix`)
+    - **Type:** `subpattern` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-prefix-diff` · **Canonical:** none · **Children:** `ph-pd-2d-prefix`
+    - **Rationale:** Cumulative array answering static [L, R] queries via inverse subtraction or XOR cancellation.
+    - **Data Structures:** `ds-static-array`
+    - **Prerequisites:** `pat-prefix-sum`
+    - **Sources:** `USACO`, `CPH`
+    - **2D Prefix Sums (Submatrix Queries)** (`ph-pd-2d-prefix`)
+      - **Type:** `variation` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+      - **Parent:** `ph-pd-1d-prefix` · **Canonical:** none · **Children:** leaf
+      - **Rationale:** Generalizes prefix sums to grids using inclusion-exclusion to query arbitrary axis-aligned rectangles in O(1).
+      - **Data Structures:** `ds-matrix`
+      - **Techniques:** `tech-inclusion-exclusion`
+      - **Prerequisites:** `pat-prefix-sum`, `ds-matrix`
+      - **Sources:** `USACO`, `CPH`
+  - **Difference Array (Imos Method)** (`ph-pd-diff-array`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-prefix-diff` · **Canonical:** none · **Children:** `ph-pd-2d-diff`
+    - **Rationale:** Inverse of prefix sum: records +v at L and -v at R+1, then runs a single prefix sweep to materialize all range updates.
+    - **Data Structures:** `ds-static-array`, `ds-matrix`
+    - **Prerequisites:** `pat-prefix-sum`
+    - **Sources:** `USACO`, `CPH`
+    - **2D Difference Array** (`ph-pd-2d-diff`)
+      - **Type:** `variation` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+      - **Parent:** `ph-pd-diff-array` · **Canonical:** none · **Children:** leaf
+      - **Rationale:** Applies four inclusion-exclusion corner deltas to record arbitrary axis-aligned rectangle updates in O(1), materialized via a 2D prefix sum.
+      - **Data Structures:** `ds-matrix`
+      - **Techniques:** `tech-inclusion-exclusion`
+      - **Prerequisites:** `pat-prefix-sum`, `ds-matrix`
+      - **Sources:** `USACO`, `CPH`
+  - **Prefix Sum + Hash Map** (`ph-pd-prefix-hash`)
+    - **Type:** `hybrid_technique` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-prefix-diff` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Stores frequencies or earliest indices of prior prefix sums in a hash map to count or bound subarrays matching target sum/modulo.
+    - **Data Structures:** `ds-static-array`, `ds-hash-table`
+    - **Prerequisites:** `pat-prefix-sum`, `ds-hash-table`
+    - **Combines:** `pat-prefix-sum`, `ds-hash-table`
+    - **Sources:** `USACO`, `CPH`
+  - **Dynamic Prefix Sums + Fenwick / Segment Tree** (`ph-pd-prefix-bit`)
+    - **Type:** `hybrid_technique` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-prefix-diff` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Upgrades static prefix sums to mutable arrays by replacing flat cumulative tables with a Fenwick or Segment Tree.
+    - **Data Structures:** `ads-fenwick-tree`, `ads-segment-tree`
+    - **Prerequisites:** `pat-prefix-sum`, `ads-fenwick-tree`
+    - **Combines:** `pat-prefix-sum`, `ads-fenwick-tree`
+    - **Sources:** `CPH`, `CP-ALG`
+  - **Prefix / Suffix Decomposition** (`ph-pd-prefix-suffix`)
+    - **Type:** `subpattern` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-prefix-diff` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Pairs forward prefix aggregates with backward suffix aggregates to combine all elements except index i without requiring division or inverses.
+    - **Data Structures:** `ds-static-array`
+    - **Prerequisites:** `pat-prefix-sum`
+    - **Sources:** `USACO`, `CPH`
+  - **Tree Prefix Sum / Difference on Trees** (`ph-pd-tree-diff`)
+    - **Type:** `hybrid_technique` · **Difficulty:** Advanced · **Tracks:** `competitive`, `core` · **Status:** `verified`
+    - **Parent:** `ph-prefix-diff` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Applies node or edge difference deltas on tree paths using LCA cancellation (+v at u, +v at v, -v at lca, -v at parent[lca]) aggregated bottom-up via tree DFS; LCA may be computed via binary lifting, Euler tour + RMQ, or Tarjan's offline LCA (NEW-01).
+    - **Data Structures:** `ds-n-ary-tree`
+    - **Algorithms:** `alg-binary-lifting`, `alg-lca-euler-rmq`, `alg-tarjan-offline-lca`, `alg-dfs`
+    - **Prerequisites:** `pat-prefix-sum`, `pat-tree-dfs`
+    - **Prerequisite Alternatives (Any Of):** (`alg-binary-lifting` OR `alg-lca-euler-rmq` OR `alg-tarjan-offline-lca`)
+    - **Combines:** `pat-prefix-sum`, `pat-tree-dfs`
+    - **Combines (Any Of):** (`alg-binary-lifting` OR `alg-lca-euler-rmq` OR `alg-tarjan-offline-lca`)
+    - **Sources:** `USACO`, `CPH`
+
+### Frequency Counting & Hash Lookup (`ph-hash-lookup`)
+
+- **Type:** `main_pattern` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `verified`
+- **Parent:** *root* · **Canonical:** `pat-hash-lookup` · **Children:** `ph-ipl-cyclic-placement`, `ph-hl-complement`, `ph-hl-canonical-key`, `ph-hl-freq-bucket`
+- **Rationale:** Converts quadratic membership or pairing scans into expected O(1) dictionary/set lookups.
+- **Data Structures:** `ds-hash-table`, `ds-hash-set`, `adt-map`
+- **Prerequisites:** `ds-hash-table`
+- **Sources:** `MIT-6006`, `CPH`
+
+  - **Index-as-Hash (Cyclic Placement)** (`ph-ipl-cyclic-placement`)
+    - **Type:** `subpattern` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `needs_review`
+    - **Parent:** `ph-hash-lookup` · **Canonical:** `pat-cyclic-sort` · **Children:** leaf
+    - **Rationale:** Associative index-as-hash placement swapping bounded integers (1..n or 0..n-1) to index slots in O(n) time. Re-parented under Hash Lookup (C1); distinct from O(n²) Cycle Sort.
+    - **Data Structures:** `ds-static-array`
+    - **Prerequisites:** `ds-static-array`
+    - **Related Topics:** `alg-counting-sort`
+  - **Complement / Seen-Set Lookup** (`ph-hl-complement`)
+    - **Type:** `subpattern` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-hash-lookup` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Checks whether a required partner key (e.g., target - x) has already been observed while scanning once.
+    - **Data Structures:** `ds-hash-table`, `ds-hash-set`
+    - **Prerequisites:** `ds-hash-table`
+    - **Sources:** `MIT-6006`, `CPH`
+  - **Canonical Signature Grouping** (`ph-hl-canonical-key`)
+    - **Type:** `subpattern` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-hash-lookup` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Maps equivalent objects (anagrams, isomorphic strings, collinear slopes) to a normalized hash key to bucket equivalence classes.
+    - **Data Structures:** `ds-hash-table`, `ds-string`
+    - **Prerequisites:** `ds-hash-table`
+    - **Related Topics:** `tech-string-hashing`
+    - **Sources:** `MIT-6006`, `CPH`
+  - **Frequency Counting / Counting Map** (`ph-hl-freq-bucket`)
+    - **Type:** `subpattern` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-hash-lookup` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Promoted from variation to subpattern (C4): counting element multiplicities is a core structural pattern inside Frequency Counting & Hash Lookup.
+    - **Data Structures:** `ds-hash-table`, `ds-static-array`
+    - **Algorithms:** `alg-counting-sort`
+    - **Prerequisites:** `ds-hash-table`
+    - **Sources:** `CLRS-4`, `CPH`
+
+### Monotonic Stack & Queue Patterns (`ph-monotonic`)
+
+- **Type:** `main_pattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+- **Parent:** *root* · **Canonical:** `pat-monotonic-stack` · **Children:** `ph-mono-nge`, `ph-mono-dp-queue`, `ph-mono-greedy-budget`
+- **Rationale:** Maintains strictly sorted active candidates inside a linear container so each element is pushed and popped at most once.
+- **Data Structures:** `ds-stack`, `ds-deque`, `ds-min-stack`, `ds-min-queue`
+- **Techniques:** `tech-amortized-analysis`
+- **Prerequisites:** `ds-stack`
+- **Sources:** `CPH`, `USACO`
+
+  - **Next / Previous Greater or Smaller Element** (`ph-mono-nge`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-monotonic` · **Canonical:** none · **Children:** `ph-mono-span`, `ph-mono-contribution`
+    - **Rationale:** Resolves nearest dominating or dominated neighbor on left/right for every array index in O(n) total time.
+    - **Data Structures:** `ds-stack`, `ds-static-array`
+    - **Prerequisites:** `pat-monotonic-stack`
+    - **Sources:** `CPH`, `USACO`
+    - **Boundary / Histogram Span Expansion** (`ph-mono-span`)
+      - **Type:** `variation` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+      - **Parent:** `ph-mono-nge` · **Canonical:** none · **Children:** `ph-mono-2d-matrix`
+      - **Rationale:** Combines left and right nearest-smaller bounds to measure maximal contiguous rectangle or trapping regions per bar.
+      - **Data Structures:** `ds-stack`, `ds-static-array`
+      - **Prerequisites:** `pat-monotonic-stack`
+      - **Sources:** `CPH`, `USACO`
+      - **2D Binary Matrix → Histogram Reduction** (`ph-mono-2d-matrix`)
+        - **Type:** `variation` · **Difficulty:** Advanced · **Tracks:** `core` · **Status:** `verified`
+        - **Parent:** `ph-mono-span` · **Canonical:** none · **Children:** leaf
+        - **Rationale:** Accumulates consecutive vertical heights row-by-row to reduce maximal rectangle queries in binary matrices to repeated 1D histogram monotonic-stack passes.
+        - **Data Structures:** `ds-matrix`, `ds-stack`
+        - **Prerequisites:** `pat-monotonic-stack`, `ds-matrix`
+        - **Sources:** `CPH`, `USACO`
+    - **Contribution-to-Subarrays Counting** (`ph-mono-contribution`)
+      - **Type:** `strategy` · **Difficulty:** Advanced · **Tracks:** `competitive`, `core` · **Status:** `verified`
+      - **Parent:** `ph-mono-nge` · **Canonical:** none · **Children:** leaf
+      - **Rationale:** Multiplies each element's value by (i - prev) × (next - i) to aggregate min/max across all subarrays in O(n) time.
+      - **Data Structures:** `ds-stack`
+      - **Prerequisites:** `pat-monotonic-stack`
+      - **Sources:** `USACO`, `CPH`
+  - **Monotonic Queue DP Optimization** (`ph-mono-dp-queue`)
+    - **Type:** `hybrid_technique` · **Difficulty:** Advanced · **Tracks:** `competitive` · **Status:** `verified`
+    - **Parent:** `ph-monotonic` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Applies a monotonic deque to sliding-range DP transitions to cut O(n·k) recurrences down to O(n).
+    - **Data Structures:** `ds-deque`
+    - **Prerequisites:** `pat-monotonic-queue`, `par-dynamic-programming`
+    - **Combines:** `pat-monotonic-queue`, `par-dynamic-programming`
+    - **Sources:** `CP-ALG`, `USACO`
+  - **Greedy Monotonic Stack + Remaining Budget** (`ph-mono-greedy-budget`)
+    - **Type:** `hybrid_technique` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-monotonic` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Maintains a lexicographically optimal prefix in a monotonic stack while tracking remaining deletions/counts so popping never exhausts required choices.
+    - **Data Structures:** `ds-stack`, `ds-string`
+    - **Prerequisites:** `pat-monotonic-stack`, `par-greedy`
+    - **Combines:** `pat-monotonic-stack`, `par-greedy`
+    - **Sources:** `USACO`, `CPH`
+
+### Binary Search & Monotonic Search Space (`ph-bs-answer`)
+
+- **Type:** `main_pattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+- **Parent:** *root* · **Canonical:** `pat-binary-search-answer` · **Children:** `ph-bs-boundary`, `ph-bs-parametric`, `ph-bs-greedy-hybrid`, `ph-bs-graph-hybrid`, `ph-bs-parallel-offline`, `ph-bs-rotated`, `ph-bs-continuous`
+- **Rationale:** Applies logarithmic halving to any discrete or continuous predicate transitioning monotonically from false to true.
+- **Data Structures:** `ds-static-array`
+- **Algorithms:** `alg-binary-search`
+- **Prerequisites:** `alg-binary-search`
+- **Sources:** `USACO`, `CPH`
+
+  - **First-True / Last-True Boundary Template** (`ph-bs-boundary`)
+    - **Type:** `strategy` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-bs-answer` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Standardized loop-invariant strategy avoiding off-by-one bugs when locating lower_bound or upper_bound transitions.
+    - **Algorithms:** `alg-binary-search`
+    - **Prerequisites:** `alg-binary-search`
+    - **Sources:** `USACO`, `CPH`
+  - **Binary Search on Answer (Parametric Search)** (`ph-bs-parametric`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-bs-answer` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Guesses candidate objective values instead of array indices, checking feasibility with a separate predicate.
+    - **Prerequisites:** `alg-binary-search`
+    - **Related Topics:** `cp-alien-trick`
+    - **Sources:** `USACO`, `CPH`
+  - **Binary Search on Answer + Greedy Feasibility** (`ph-bs-greedy-hybrid`)
+    - **Type:** `hybrid_technique` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-bs-answer` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Checks candidate threshold x via a linear greedy placement/partition pass (e.g., aggressive placement, minimize max load).
+    - **Prerequisites:** `pat-binary-search-answer`, `par-greedy`
+    - **Combines:** `pat-binary-search-answer`, `par-greedy`
+    - **Sources:** `USACO`, `CPH`
+  - **Binary Search on Answer + Graph / DSU Check** (`ph-bs-graph-hybrid`)
+    - **Type:** `hybrid_technique` · **Difficulty:** Advanced · **Tracks:** `competitive`, `core` · **Status:** `verified`
+    - **Parent:** `ph-bs-answer` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Tests edge-weight or capacity threshold x using BFS, DFS, or DSU connectivity.
+    - **Data Structures:** `ds-dsu`, `ds-adjacency-list`
+    - **Algorithms:** `alg-bfs`, `alg-dfs`
+    - **Prerequisites:** `pat-binary-search-answer`, `ds-dsu`
+    - **Combines:** `pat-binary-search-answer`, `ds-dsu`
+    - **Sources:** `USACO`, `CPH`
+  - **Parallel Binary Search (Multi-Query)** (`ph-bs-parallel-offline`)
+    - **Type:** `hybrid_technique` · **Difficulty:** Advanced · **Tracks:** `competitive` · **Status:** `verified`
+    - **Parent:** `ph-bs-answer` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Combines offline query batching with shared data-structure sweeps to bisect answers for Q independent queries simultaneously.
+    - **Techniques:** `tech-parallel-binary-search`, `tech-offline-processing`
+    - **Prerequisites:** `pat-binary-search-answer`, `tech-offline-processing`
+    - **Combines:** `pat-binary-search-answer`, `tech-offline-processing`
+    - **Sources:** `CP-ALG`, `USACO`
+  - **Piecewise Monotonic Search (Rotated / Bitonic)** (`ph-bs-rotated`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `needs_review`
+    - **Parent:** `ph-bs-answer` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Identifies which half of a rotated-sorted or bitonic array remains monotonic at midpoint to preserve O(log n) search without global sorting.
+    - **Data Structures:** `ds-static-array`
+    - **Algorithms:** `alg-binary-search`
+    - **Prerequisites:** `alg-binary-search`
+  - **Continuous / Floating-Point Binary Search** (`ph-bs-continuous`)
+    - **Type:** `variation` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-bs-answer` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Searches real-valued monotonic domains using a fixed iteration cap (e.g., 60–100 iterations) rather than epsilon loops to guarantee termination and precision.
+    - **Algorithms:** `alg-binary-search`
+    - **Prerequisites:** `alg-binary-search`
+    - **Sources:** `CPH`, `USACO`
+
+### Intervals & Event Sweep Patterns (`ph-intervals`)
+
+- **Type:** `main_pattern` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `verified`
+- **Parent:** *root* · **Canonical:** `pat-merge-intervals` · **Children:** `ph-int-merge`, `ph-int-sweep-events`, `ph-int-scheduling`, `ph-int-partitioning`, `ph-int-weighted-dp`
+- **Rationale:** Reasons about 1D segments [L, R] by sorting endpoints or converting intervals into chronological start/end events. Any O(n log n) comparison sort suffices (alg-mergesort is not mandatory; Master Taxonomy v1.1 has no generic sorting topic, so classic alternatives live in prerequisiteAnyOf).
+- **Data Structures:** `ds-static-array`, `ds-ordered-set`
+- **Techniques:** `tech-sweep-line`
+- **Prerequisite Alternatives (Any Of):** (`alg-mergesort` OR `alg-quicksort` OR `alg-heapsort`)
+- **Sources:** `KT`, `USACO`
+
+  - **Overlapping Interval Merging** (`ph-int-merge`)
+    - **Type:** `subpattern` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `needs_review`
+    - **Parent:** `ph-intervals` · **Canonical:** none · **Children:** `ph-int-intersection`
+    - **Rationale:** Sorts intervals by start coordinate and coalesces adjacent overlapping spans in a single pass. Any O(n log n) comparison sort suffices (alg-mergesort is not mandatory; alternatives in prerequisiteAnyOf).
+    - **Data Structures:** `ds-static-array`
+    - **Prerequisite Alternatives (Any Of):** (`alg-mergesort` OR `alg-quicksort` OR `alg-heapsort`)
+    - **Sources:** `USACO`
+    - **Two-List Interval Intersection** (`ph-int-intersection`)
+      - **Type:** `variation` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `needs_review`
+      - **Parent:** `ph-int-merge` · **Canonical:** none · **Children:** leaf
+      - **Rationale:** Pairs interval merging ideas with two parallel pointers to output overlaps between two sorted interval lists.
+      - **Data Structures:** `ds-static-array`
+      - **Prerequisites:** `pat-merge-intervals`, `pat-two-pointers`
+      - **Sources:** `USACO`
+  - **Sweep Line + Active Set / Fenwick** (`ph-int-sweep-events`)
+    - **Type:** `hybrid_technique` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-intervals` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Transforms 1D/2D segments into sorted events processed against an active ordered set, heap, or Fenwick tree (cross-links canonical tech-sweep-line).
+    - **Data Structures:** `ds-binary-heap`, `ds-ordered-set`, `ads-fenwick-tree`
+    - **Techniques:** `tech-sweep-line`
+    - **Prerequisites:** `tech-sweep-line`, `ads-fenwick-tree`
+    - **Combines:** `tech-sweep-line`, `ads-fenwick-tree`
+    - **Sources:** `CPH`, `CP-ALG`, `USACO`
+  - **Non-Overlapping Interval Scheduling** (`ph-int-scheduling`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-intervals` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Selects a maximum-cardinality subset of mutually compatible intervals by sorting on finish time (greedy stays-ahead proof; distinct from start-sorted Interval Merging) (C6). Preserves par-greedy; any O(n log n) comparison sort suffices (alternatives in prerequisiteAnyOf).
+    - **Prerequisites:** `par-greedy`
+    - **Prerequisite Alternatives (Any Of):** (`alg-mergesort` OR `alg-quicksort` OR `alg-heapsort`)
+    - **Related Topics:** `pat-exchange-argument`
+    - **Sources:** `KT`, `CLRS-4`
+  - **Minimum Concurrent Rooms / Partitioning** (`ph-int-partitioning`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-intervals` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Assigns intervals to the fewest conflict-free tracks/rooms by tracking earliest-ending active room via a min-heap or endpoint sweep (C6). Conceptually requires sorting by start time rather than a specific sorting algorithm (reference sorts listed in relatedTopics) (v1.2.3).
+    - **Data Structures:** `ds-binary-heap`
+    - **Techniques:** `tech-sweep-line`
+    - **Prerequisites:** `ds-binary-heap`
+    - **Related Topics:** `alg-mergesort`, `alg-quicksort`, `alg-heapsort`
+    - **Sources:** `KT`, `USACO`
+  - **Weighted Interval Scheduling (DP + Binary Search)** (`ph-int-weighted-dp`)
+    - **Type:** `hybrid_technique` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-intervals` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Combines finish-time sorting, DP transition over pick/skip choices, and binary search to find the latest compatible prior interval (C6). Conceptually requires sorting by finish time rather than a specific sorting algorithm (reference sorts listed in relatedTopics) (v1.2.3).
+    - **Algorithms:** `alg-binary-search`
+    - **Prerequisites:** `par-dynamic-programming`, `alg-binary-search`
+    - **Related Topics:** `alg-mergesort`, `alg-quicksort`, `alg-heapsort`
+    - **Combines:** `par-dynamic-programming`, `alg-binary-search`
+    - **Sources:** `KT`, `JE`
+
+### Priority & Selection Patterns (`ph-priority-selection`)
+
+- **Type:** `main_pattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+- **Parent:** *root* · **Canonical:** `pat-top-k` · **Children:** `ph-ps-top-k`, `ph-ps-two-heaps`, `ph-ps-lazy-deletion`, `ph-ps-k-way-merge`
+- **Rationale:** Uses priority queues or bounded selection structures to maintain extrema, medians, or merged sorted fronts efficiently.
+- **Data Structures:** `adt-priority-queue`, `ds-binary-heap`
+- **Prerequisites:** `ds-binary-heap`
+- **Sources:** `CLRS-4`, `SW-4`
+
+  - **Bounded-Heap Top-K Selection** (`ph-ps-top-k`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-priority-selection` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Caps a min-heap (for K largest) or max-heap (for K smallest) at size K to achieve O(N log K) streaming selection.
+    - **Data Structures:** `ds-binary-heap`
+    - **Algorithms:** `alg-quickselect`
+    - **Prerequisites:** `ds-binary-heap`
+    - **Sources:** `CLRS-4`, `SW-4`
+  - **Two Heaps (Dual-Heap Streaming Median)** (`ph-ps-two-heaps`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `needs_review`
+    - **Parent:** `ph-priority-selection` · **Canonical:** `pat-two-heaps` · **Children:** leaf
+    - **Rationale:** Balances a lower max-heap and upper min-heap so size difference stays ≤ 1 for O(1) running median queries.
+    - **Data Structures:** `ds-binary-heap`
+    - **Prerequisites:** `ds-binary-heap`
+    - **Related Topics:** `ads-order-statistic-tree`
+    - **Sources:** `CLRS-4`
+  - **Lazy Deletion Strategy** (`ph-ps-lazy-deletion`)
+    - **Type:** `strategy` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-priority-selection` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Defers arbitrary heap removals by recording invalidated entries in a hash map/secondary heap and discarding them only when surfacing at top().
+    - **Data Structures:** `ds-binary-heap`, `ds-hash-table`
+    - **Prerequisites:** `ds-binary-heap`, `ds-hash-table`
+    - **Sources:** `CPH`, `USACO`
+  - **K-Way Sorted Merge** (`ph-ps-k-way-merge`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-priority-selection` · **Canonical:** `pat-k-way-merge` · **Children:** leaf
+    - **Rationale:** Pushes the active frontier head of k already-sorted sequences into a min-heap to emit globally sorted output in O(N log k) (generalizes Merge Sort's 2-way merge, not requiring it) (v1.2.2).
+    - **Data Structures:** `ds-binary-heap`, `ds-singly-linked-list`
+    - **Prerequisites:** `ds-binary-heap`
+    - **Related Topics:** `alg-mergesort`
+    - **Sources:** `CLRS-4`, `SW-4`
+
+### Tree Traversal & Subtree Aggregation (`ph-tree-dfs`)
+
+- **Type:** `main_pattern` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `verified`
+- **Parent:** *root* · **Canonical:** `pat-tree-dfs` · **Children:** `ph-tree-top-down`, `ph-tree-bottom-up`, `ph-tree-euler-range`, `ph-tree-small-to-large`, `ph-tree-diameter`
+- **Rationale:** Exploits acyclic tree hierarchy to propagate constraints downward or aggregate subtree summaries upward.
+- **Data Structures:** `ds-binary-tree`, `ds-n-ary-tree`
+- **Algorithms:** `alg-tree-traversals`, `alg-dfs`
+- **Prerequisites:** `alg-tree-traversals`
+- **Related Topics:** `alg-binary-lifting`, `alg-lca-euler-rmq`, `alg-tarjan-offline-lca`
+- **Sources:** `CPH`, `USACO`
+
+  - **Top-Down Path State Propagation** (`ph-tree-top-down`)
+    - **Type:** `strategy` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-tree-dfs` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Carries ancestor metrics (depth, min/max bound, path sum) as parameters from root toward leaves.
+    - **Data Structures:** `ds-binary-tree`
+    - **Prerequisites:** `pat-tree-dfs`
+    - **Sources:** `CPH`, `USACO`
+  - **Bottom-Up Subtree Aggregation** (`ph-tree-bottom-up`)
+    - **Type:** `strategy` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-tree-dfs` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Combines child return values in postorder to compute heights, subtree sizes, LCA hits, or diameters.
+    - **Data Structures:** `ds-binary-tree`, `ds-n-ary-tree`
+    - **Prerequisites:** `pat-tree-dfs`
+    - **Sources:** `CPH`, `USACO`
+  - **Tree DFS + Euler Tour + Range Query DS** (`ph-tree-euler-range`)
+    - **Type:** `hybrid_technique` · **Difficulty:** Intermediate · **Tracks:** `competitive`, `core` · **Status:** `verified`
+    - **Parent:** `ph-tree-dfs` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Flattens subtrees into contiguous array intervals via DFS entry/exit times so Fenwick/Segment trees answer subtree updates & queries.
+    - **Data Structures:** `ads-fenwick-tree`, `ads-segment-tree`
+    - **Techniques:** `tech-euler-tour`
+    - **Prerequisites:** `pat-tree-dfs`, `tech-euler-tour`, `ads-fenwick-tree`
+    - **Combines:** `tech-euler-tour`, `ads-fenwick-tree`
+    - **Sources:** `USACO`, `CPH`
+  - **Tree DFS + Small-to-Large Merging** (`ph-tree-small-to-large`)
+    - **Type:** `hybrid_technique` · **Difficulty:** Advanced · **Tracks:** `competitive` · **Status:** `verified`
+    - **Parent:** `ph-tree-dfs` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Reuses each heavy child's container in place and merges light children into it for O(n log n) total subtree distinct-set queries.
+    - **Techniques:** `tech-small-to-large`
+    - **Prerequisites:** `pat-tree-dfs`, `tech-small-to-large`
+    - **Related Topics:** `cp-hld`, `cp-centroid-decomposition`
+    - **Combines:** `pat-tree-dfs`, `tech-small-to-large`
+    - **Sources:** `USACO`, `CP-ALG`
+  - **Tree Diameter (Double-BFS / Two-Max DFS)** (`ph-tree-diameter`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-tree-dfs` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Computes the longest simple path in an unweighted or positive-weight tree via two BFS/DFS passes or combining the two deepest child branches per node.
+    - **Data Structures:** `ds-n-ary-tree`
+    - **Algorithms:** `alg-bfs`, `alg-dfs`
+    - **Prerequisites:** `pat-tree-dfs`
+    - **Sources:** `CPH`, `USACO`
+
+### Graph Traversal & State-Space Modeling (`ph-graph-modeling`)
+
+- **Type:** `main_pattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+- **Parent:** *root* · **Canonical:** `pat-graph-modeling` · **Children:** `ph-gm-flood-fill`, `ph-gm-layered`, `ph-gm-functional-decomp`, `ph-gm-bipartite-color`, `ph-gm-topo-dag-dp`, `ph-gm-multi-source`
+- **Rationale:** Frames non-obvious constraints, grids, or transitions as vertices and edges so standard BFS/DFS/Dijkstra solves them.
+- **Data Structures:** `ds-adjacency-list`, `ds-matrix`, `ds-queue`
+- **Algorithms:** `alg-bfs`, `alg-dfs`
+- **Prerequisites:** `alg-bfs`, `alg-dfs`
+- **Related Topics:** `alg-01-bfs`
+- **Sources:** `CPH`, `USACO`
+
+  - **Implicit Grid Flood Fill** (`ph-gm-flood-fill`)
+    - **Type:** `subpattern` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-graph-modeling` · **Canonical:** `pat-grid-flood-fill` · **Children:** leaf
+    - **Rationale:** Treats 2D matrix cells as graph vertices with 4- or 8-directional neighbor offsets for component labeling and shortest grid paths.
+    - **Data Structures:** `ds-matrix`, `ds-queue`, `ds-dsu`
+    - **Algorithms:** `alg-bfs`, `alg-dfs`
+    - **Prerequisites:** `ds-matrix`, `alg-bfs`
+    - **Sources:** `USACO`, `CPH`
+  - **Layered State-Space (Vertex Splitting)** (`ph-gm-layered`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-graph-modeling` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Encodes auxiliary state (remaining fuel, parity, coupons, collected bitmask) directly into tuple vertices (node, state). Shortest-path algorithm depends on edge weights: unweighted uses alg-bfs, {0,1}-weighted uses alg-01-bfs, and non-negative weighted uses alg-dijkstra (empty mandatory prerequisites justified: all options live in prerequisiteAnyOf).
+    - **Data Structures:** `ds-adjacency-list`, `ds-bit-array`
+    - **Algorithms:** `alg-bfs`, `alg-01-bfs`, `alg-dijkstra`
+    - **Prerequisite Alternatives (Any Of):** (`alg-bfs` OR `alg-01-bfs` OR `alg-dijkstra`)
+    - **Sources:** `CPH`, `USACO`
+  - **Functional Graph Cycle-Tree Decomposition** (`ph-gm-functional-decomp`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `competitive`, `core` · **Status:** `verified`
+    - **Parent:** `ph-graph-modeling` · **Canonical:** none · **Children:** `ph-gm-functional-jump`
+    - **Rationale:** Decomposes out-degree-1 graphs (canonical cp-functional-graph) into directed cycles with inward trees, answering k-step jumps via binary lifting.
+    - **Data Structures:** `cp-functional-graph`
+    - **Algorithms:** `alg-floyd-cycle`, `alg-binary-lifting`
+    - **Prerequisites:** `cp-functional-graph`
+    - **Related Topics:** `pat-fast-slow-pointers`
+    - **Sources:** `CPH`, `USACO`
+    - **K-Step Functional Jumps (Binary Lifting)** (`ph-gm-functional-jump`)
+      - **Type:** `variation` · **Difficulty:** Intermediate · **Tracks:** `competitive`, `core` · **Status:** `verified`
+      - **Parent:** `ph-gm-functional-decomp` · **Canonical:** none · **Children:** leaf
+      - **Rationale:** Precomputes 2^j-th successor pointers on out-degree-1 graphs to answer arbitrary k-step queries in O(log k) time (C7).
+      - **Data Structures:** `cp-functional-graph`
+      - **Algorithms:** `alg-binary-lifting`
+      - **Prerequisites:** `cp-functional-graph`, `alg-binary-lifting`
+      - **Related Topics:** `pat-fast-slow-pointers`
+      - **Sources:** `CPH`, `USACO`
+  - **Bipartite 2-Coloring Check** (`ph-gm-bipartite-color`)
+    - **Type:** `subpattern` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-graph-modeling` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Assigns alternating two-colors during BFS/DFS to detect odd-length cycles and partition vertices into two conflict-free sets.
+    - **Data Structures:** `ds-adjacency-list`
+    - **Algorithms:** `alg-bfs`, `alg-dfs`
+    - **Prerequisites:** `alg-bfs`
+    - **Related Topics:** `alg-kuhn`
+    - **Sources:** `CLRS-4`, `KT`
+  - **Topological Order + DAG DP** (`ph-gm-topo-dag-dp`)
+    - **Type:** `hybrid_technique` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-graph-modeling` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Computes topological ordering (Kahn's or DFS) first so DP state transitions over directed edges process dependencies strictly in order.
+    - **Algorithms:** `alg-topological-sort`, `alg-dp-on-dag`
+    - **Prerequisites:** `alg-topological-sort`, `par-dynamic-programming`
+    - **Related Topics:** `alg-tarjan-scc`, `alg-kosaraju-scc`
+    - **Combines:** `alg-topological-sort`, `par-dynamic-programming`
+    - **Sources:** `CLRS-4`, `CPH`
+  - **Multi-Source Simultaneous Expansion** (`ph-gm-multi-source`)
+    - **Type:** `variation` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-graph-modeling` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Seeds BFS queue with all sources at distance 0 across general graphs or grids to compute minimum distance from every vertex to the nearest source in one pass (DEF-11a).
+    - **Data Structures:** `ds-adjacency-list`, `ds-matrix`, `ds-queue`
+    - **Algorithms:** `alg-multi-source-bfs`
+    - **Prerequisites:** `alg-bfs`
+    - **Sources:** `CPH`, `USACO`
+
+### Divide-and-Conquer Aggregation (`ph-dnc-agg`)
+
+- **Type:** `main_pattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+- **Parent:** *root* · **Canonical:** `pat-merge-sort-inversions` · **Children:** `ph-dnc-inversions`, `ph-dnc-cdq`
+- **Rationale:** Piggybacks cross-half pair counting or range aggregation onto a recursive split-and-merge structure.
+- **Algorithms:** `alg-mergesort`
+- **Prerequisites:** `par-divide-and-conquer`
+- **Related Topics:** `alg-closest-pair`, `cp-dnc-dp`
+- **Sources:** `KT`, `CP-ALG`
+
+  - **Merge-Sort Inversion / Pair Counting** (`ph-dnc-inversions`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-dnc-agg` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Counts ordered pairs satisfying cross-half inequalities in linear merge time per recursion level.
+    - **Algorithms:** `alg-mergesort`
+    - **Prerequisites:** `alg-mergesort`
+    - **Sources:** `KT`, `CP-ALG`
+  - **Offline Time-Dimension D&C (CDQ)** (`ph-dnc-cdq`)
+    - **Type:** `hybrid_technique` · **Difficulty:** Advanced · **Tracks:** `competitive` · **Status:** `needs_review`
+    - **Parent:** `ph-dnc-agg` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Splits offline updates and queries across time, projecting left-half updates onto right-half queries via sorting + BIT.
+    - **Data Structures:** `ads-fenwick-tree`
+    - **Techniques:** `cp-cdq-dnc`, `tech-offline-processing`
+    - **Prerequisites:** `cp-cdq-dnc`
+    - **Combines:** `par-divide-and-conquer`, `ads-fenwick-tree`, `tech-offline-processing`
+    - **Sources:** `CP-ALG`
+
+### Greedy Choice & Exchange Patterns (`ph-greedy-exchange`)
+
+- **Type:** `main_pattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+- **Parent:** *root* · **Canonical:** `pat-exchange-argument` · **Children:** `ph-gr-earliest-finish`, `ph-gr-lateness`, `ph-gr-regret`
+- **Rationale:** Selects locally optimal actions proven globally optimal by exchange or stays-ahead invariants.
+- **Prerequisites:** `par-greedy`
+- **Sources:** `KT`, `USACO`
+
+  - **Earliest Finish Time (Interval Selection)** (`ph-gr-earliest-finish`)
+    - **Type:** `strategy` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-greedy-exchange` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Sorts intervals by end time to maximize the number of mutually compatible activities. Conceptually requires sorting by finish time rather than a specific sorting algorithm (reference sorts listed in relatedTopics; Master Taxonomy v1.1 lacks a generic Sorting topic) (v1.2.3).
+    - **Prerequisites:** `par-greedy`
+    - **Related Topics:** `pat-merge-intervals`, `alg-mergesort`, `alg-quicksort`, `alg-heapsort`
+    - **Sources:** `KT`, `CLRS-4`
+  - **Exchange Comparator Strategy (Lateness / Ratio)** (`ph-gr-lateness`)
+    - **Type:** `strategy` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-greedy-exchange` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Derives pairwise swap inequality f(a, b) < f(b, a) to obtain a total sorting order minimizing cost or lateness. Conceptually requires sorting by comparator key rather than a specific sorting algorithm (reference sorts listed in relatedTopics) (v1.2.3).
+    - **Prerequisites:** `par-greedy`
+    - **Related Topics:** `alg-mergesort`, `alg-quicksort`, `alg-heapsort`
+    - **Sources:** `KT`, `USACO`
+  - **Regret Greedy + Priority Queue** (`ph-gr-regret`)
+    - **Type:** `hybrid_technique` · **Difficulty:** Advanced · **Tracks:** `competitive` · **Status:** `verified`
+    - **Parent:** `ph-greedy-exchange` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Commits tentatively while storing past decisions in a heap, swapping out the worst prior choice whenever a better incompatible option arrives.
+    - **Data Structures:** `ds-binary-heap`
+    - **Prerequisites:** `par-greedy`, `ds-binary-heap`
+    - **Combines:** `par-greedy`, `ds-binary-heap`
+    - **Sources:** `USACO`, `CPH`
+
+### Dynamic Programming State Patterns (`ph-dp-patterns`)
+
+- **Type:** `main_pattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+- **Parent:** *root* · **Canonical:** none · **Children:** `ph-dp-push-pull`, `ph-dp-knapsack`, `ph-dp-lis`, `ph-dp-interval`, `ph-dp-grid`, `ph-dp-string-align`, `ph-dp-digit`, `ph-dp-tree`, `ph-dp-state-compression`, `ph-dp-path-recon`
+- **Rationale:** Broad DP state-design family root (canonicalTopicId cleared per H2 Option B because pat-state-compression-dp specifically represents compressed DP states, mapped below to ph-dp-state-compression).
+- **Prerequisites:** `par-dynamic-programming`
+- **Related Topics:** `tech-memoization`, `tech-tabulation`, `cp-cht`, `cp-li-chao-tree`, `cp-dnc-dp`, `cp-slope-trick`
+- **Sources:** `CPH`, `KT`, `JE`
+
+  - **Push DP vs Pull DP Transitions** (`ph-dp-push-pull`)
+    - **Type:** `strategy` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-dp-patterns` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Implementation strategy contrasting pulling completed predecessors into dp[i] versus pushing dp[i] forward into reachable states.
+    - **Techniques:** `tech-tabulation`
+    - **Prerequisites:** `par-dynamic-programming`
+    - **Related Topics:** `tech-matrix-exponentiation`
+    - **Sources:** `USACO`, `CPH`
+  - **Knapsack DP Family** (`ph-dp-knapsack`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-dp-patterns` · **Canonical:** none · **Children:** `ph-dp-knap-01`, `ph-dp-knap-unbounded`, `ph-dp-knap-bounded`
+    - **Rationale:** Resource-constrained subset optimization tracking remaining capacity inside DP state.
+    - **Data Structures:** `ds-matrix`, `ds-static-array`
+    - **Techniques:** `tech-rolling-array`
+    - **Prerequisites:** `par-dynamic-programming`
+    - **Sources:** `CPH`, `USACO`, `KT`
+    - **0/1 Knapsack** (`ph-dp-knap-01`)
+      - **Type:** `variation` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+      - **Parent:** `ph-dp-knapsack` · **Canonical:** none · **Children:** leaf
+      - **Rationale:** Each item selected at most once; iterates capacity descending in 1D rolling-array optimization.
+      - **Techniques:** `tech-rolling-array`
+      - **Prerequisites:** `par-dynamic-programming`
+      - **Sources:** `CPH`, `USACO`
+    - **Unbounded (Complete) Knapsack** (`ph-dp-knap-unbounded`)
+      - **Type:** `variation` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+      - **Parent:** `ph-dp-knapsack` · **Canonical:** none · **Children:** leaf
+      - **Rationale:** Unlimited copies per item; iterates capacity ascending in 1D optimization (e.g., coin change).
+      - **Techniques:** `tech-rolling-array`
+      - **Prerequisites:** `par-dynamic-programming`
+      - **Sources:** `CPH`, `USACO`
+    - **Bounded Knapsack (Binary Splitting)** (`ph-dp-knap-bounded`)
+      - **Type:** `variation` · **Difficulty:** Advanced · **Tracks:** `competitive` · **Status:** `needs_review`
+      - **Parent:** `ph-dp-knapsack` · **Canonical:** none · **Children:** leaf
+      - **Rationale:** Decomposes item multiplicity c into powers of 2 (1, 2, 4, …, rem) to reduce bounded knapsack to O(log c) 0/1 items.
+      - **Techniques:** `tech-bit-manipulation`
+      - **Prerequisites:** `par-dynamic-programming`
+      - **Sources:** `CP-ALG`
+  - **Longest Increasing Subsequence (LIS)** (`ph-dp-lis`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-dp-patterns` · **Canonical:** none · **Children:** `ph-dp-lis-binary-search`
+    - **Rationale:** Tracks optimal subsequence tail states preserving strict or non-strict monotonicity across sequence positions.
+    - **Prerequisites:** `par-dynamic-programming`
+    - **Sources:** `CPH`, `JE`
+    - **LIS + Patience Sorting (Binary Search)** (`ph-dp-lis-binary-search`)
+      - **Type:** `hybrid_technique` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+      - **Parent:** `ph-dp-lis` · **Canonical:** none · **Children:** leaf
+      - **Rationale:** Maintains smallest possible tail values per length and updates via lower_bound to cut O(n²) LIS down to O(n log n).
+      - **Algorithms:** `alg-binary-search`
+      - **Prerequisites:** `par-dynamic-programming`, `alg-binary-search`
+      - **Combines:** `par-dynamic-programming`, `alg-binary-search`
+      - **Sources:** `CPH`, `USACO`
+  - **Interval DP** (`ph-dp-interval`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-dp-patterns` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Evaluates dp[l][r] over expanding subinterval lengths by splitting at interior pivot k (matrix chain, optimal BST, merging stones).
+    - **Data Structures:** `ds-matrix`
+    - **Prerequisites:** `par-dynamic-programming`
+    - **Related Topics:** `cp-knuth-dp`
+    - **Sources:** `KT`, `JE`, `USACO`
+  - **Grid / Path DP** (`ph-dp-grid`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-dp-patterns` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Propagates optimal costs or path counts across DAG-ordered grid cells (e.g., right/down moves).
+    - **Data Structures:** `ds-matrix`
+    - **Prerequisites:** `par-dynamic-programming`, `ds-matrix`
+    - **Sources:** `CPH`, `USACO`
+  - **Two-Sequence Alignment / Edit Distance DP** (`ph-dp-string-align`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-dp-patterns` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Aligns prefixes of two strings (i, j) to compute edit distance, LCS, or weighted alignment.
+    - **Data Structures:** `ds-matrix`, `ds-string`
+    - **Prerequisites:** `par-dynamic-programming`
+    - **Sources:** `KT`, `CPH`
+  - **Digit DP** (`ph-dp-digit`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `competitive`, `core` · **Status:** `verified`
+    - **Parent:** `ph-dp-patterns` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Builds numbers digit-by-digit with tight-bound and leading-zero flags to count constrained integers in [L, R].
+    - **Techniques:** `tech-digit-dp`
+    - **Prerequisites:** `tech-digit-dp`
+    - **Sources:** `USACO`, `CP-ALG`
+  - **Tree DP (Subtree States)** (`ph-dp-tree`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `competitive`, `core` · **Status:** `verified`
+    - **Parent:** `ph-dp-patterns` · **Canonical:** none · **Children:** `ph-dp-rerooting`
+    - **Rationale:** Computes optimal DP states bottom-up across parent-child subtree dependencies in rooted trees (narrowed per R2-A; all-roots rerooting separated into child variation ph-dp-rerooting).
+    - **Prerequisites:** `pat-tree-dfs`, `par-dynamic-programming`
+    - **Sources:** `USACO`, `CPH`
+    - **Rerooting Tree DP (All-Roots)** (`ph-dp-rerooting`)
+      - **Type:** `variation` · **Difficulty:** Advanced · **Tracks:** `competitive`, `core` · **Status:** `needs_review`
+      - **Parent:** `ph-dp-tree` · **Canonical:** none · **Children:** leaf
+      - **Rationale:** Extends bottom-up subtree DP with a second top-down pass moving the virtual root across every edge to answer tree-wide queries for all roots (R2-A; NEW-06: unrelated CP-ALG link removed, USACO gold/all-roots only, needs_review until 2nd independent source verified).
+      - **Techniques:** `tech-rerooting-dp`
+      - **Prerequisites:** `pat-tree-dfs`, `par-dynamic-programming`, `tech-rerooting-dp`
+      - **Sources:** `USACO`
+  - **State-Compression DP (Bitmask / Profile)** (`ph-dp-state-compression`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-dp-patterns` · **Canonical:** `pat-state-compression-dp` · **Children:** `ph-dp-bitmask`, `ph-dp-profile`
+    - **Rationale:** Compactly encodes subset, boundary, or multi-dimensional discrete state configurations inside integer bitmasks or rolling profiles. Note: Master Taxonomy v1.1 titles canonical pat-state-compression-dp as 'Multi-Dimensional State Transition DP' (queued for v1.2 rename/clarification).
+    - **Techniques:** `tech-bitmask-dp`, `cp-broken-profile-dp`
+    - **Prerequisites:** `par-dynamic-programming`
+    - **Related Topics:** `tech-bit-manipulation`, `tech-rolling-array`
+    - **Sources:** `CPH`, `USACO`
+    - **Bitmask DP (Subset State)** (`ph-dp-bitmask`)
+      - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `competitive`, `core` · **Status:** `verified`
+      - **Parent:** `ph-dp-state-compression` · **Canonical:** none · **Children:** `ph-dp-bitmask-sos`
+      - **Rationale:** Encodes small subsets inside integer bitmasks for Hamiltonian path, matching, and assignment DP (links tech-bitmask-dp).
+      - **Algorithms:** `alg-hamiltonian-path`
+      - **Techniques:** `tech-bitmask-dp`, `tech-bit-manipulation`
+      - **Prerequisites:** `tech-bitmask-dp`
+      - **Sources:** `CPH`, `USACO`
+      - **Bitmask DP + SOS (Zeta / Möbius)** (`ph-dp-bitmask-sos`)
+        - **Type:** `hybrid_technique` · **Difficulty:** Advanced · **Tracks:** `competitive` · **Status:** `verified`
+        - **Parent:** `ph-dp-bitmask` · **Canonical:** none · **Children:** leaf
+        - **Rationale:** Replaces O(3^n) submask enumeration with dimension-by-dimension prefix sums over bits in O(n·2^n).
+        - **Techniques:** `cp-sos-dp`, `tech-bitmask-dp`
+        - **Prerequisites:** `cp-sos-dp`, `tech-bitmask-dp`
+        - **Combines:** `tech-bitmask-dp`, `cp-sos-dp`
+        - **Sources:** `USACO`, `CP-ALG`
+    - **Broken Profile / Tiling DP** (`ph-dp-profile`)
+      - **Type:** `subpattern` · **Difficulty:** Advanced · **Tracks:** `competitive` · **Status:** `verified`
+      - **Parent:** `ph-dp-state-compression` · **Canonical:** none · **Children:** leaf
+      - **Rationale:** Sweeps cell-by-cell across narrow grids while encoding the jagged boundary occupancy contour as a bitmask.
+      - **Techniques:** `cp-broken-profile-dp`
+      - **Prerequisites:** `cp-broken-profile-dp`
+      - **Sources:** `CP-ALG`, `USACO`
+  - **DP with Path Reconstruction** (`ph-dp-path-recon`)
+    - **Type:** `strategy` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-dp-patterns` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Records winning predecessor/choice pointers alongside optimal DP values to reconstruct the actual optimal sequence or subset rather than only its score.
+    - **Prerequisites:** `par-dynamic-programming`
+    - **Sources:** `CLRS-4`, `JE`
+
+### Advanced Range & Offline Query Patterns (`ph-query-decomp`)
+
+- **Type:** `main_pattern` · **Difficulty:** Advanced · **Tracks:** `competitive` · **Status:** `verified`
+- **Parent:** *root* · **Canonical:** none · **Children:** `ph-dnc-bit-coord`, `ph-qd-kth-order`, `ph-qd-mos-window`, `ph-qd-offline-rollback`
+- **Rationale:** Reorders queries, versions structures, or splits indices to answer complex subarray/path statistics efficiently.
+- **Data Structures:** `ads-segment-tree`, `ads-persistent-segtree`, `ads-wavelet-tree`
+- **Techniques:** `tech-offline-processing`, `tech-sqrt-decomposition`
+- **Prerequisites:** `tech-offline-processing`
+- **Related Topics:** `ds-sparse-table`, `ads-disjoint-sparse-table`
+- **Sources:** `CPH`, `CP-ALG`, `USACO`
+
+  - **Coordinate Compression + Fenwick Counting** (`ph-dnc-bit-coord`)
+    - **Type:** `hybrid_technique` · **Difficulty:** Intermediate · **Tracks:** `competitive`, `core` · **Status:** `verified`
+    - **Parent:** `ph-query-decomp` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Replaces merge-sort D&C counting with coordinate compression and Fenwick tree prefix queries. Re-parented to Advanced Range & Offline Query Patterns (C2); retains legacy ph-dnc-* ID prefix for compatibility.
+    - **Data Structures:** `ads-fenwick-tree`
+    - **Techniques:** `tech-coordinate-compression`
+    - **Prerequisites:** `ads-fenwick-tree`, `tech-coordinate-compression`
+    - **Related Topics:** `pat-merge-sort-inversions`
+    - **Combines:** `ads-fenwick-tree`, `tech-coordinate-compression`
+    - **Sources:** `CP-ALG`, `USACO`
+  - **Range K-th Smallest (Quantile Queries)** (`ph-qd-kth-order`)
+    - **Type:** `subpattern` · **Difficulty:** Advanced · **Tracks:** `competitive` · **Status:** `verified`
+    - **Parent:** `ph-query-decomp` · **Canonical:** `cp-kth-order-range` · **Children:** leaf
+    - **Rationale:** Answers online subarray order-statistic queries using alternative structures: prefix-versioned persistent segment trees, wavelet trees, or merge sort trees. Mandatory prerequisites are intentionally empty because all three structures are alternatives in prerequisiteAnyOf and coordinate compression is optional for value-domain variants.
+    - **Data Structures:** `ads-persistent-segtree`, `ads-wavelet-tree`, `ds-merge-sort-tree`
+    - **Prerequisite Alternatives (Any Of):** (`ads-persistent-segtree` OR `ads-wavelet-tree` OR `ds-merge-sort-tree`)
+    - **Related Topics:** `tech-coordinate-compression`
+    - **Sources:** `CPH`, `USACO`
+  - **Offline Query Reordering + Sqrt Window (Mo's)** (`ph-qd-mos-window`)
+    - **Type:** `hybrid_technique` · **Difficulty:** Advanced · **Tracks:** `competitive` · **Status:** `verified`
+    - **Parent:** `ph-query-decomp` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Combines offline block-sorted query ordering with sliding-window pointer updates to answer range frequency/distinct queries in O((N+Q)√N).
+    - **Algorithms:** `cp-mos-algorithm`
+    - **Techniques:** `tech-sqrt-decomposition`, `tech-offline-processing`
+    - **Prerequisites:** `cp-mos-algorithm`
+    - **Combines:** `tech-offline-processing`, `tech-sqrt-decomposition`, `pat-two-pointers`
+    - **Sources:** `CPH`, `CP-ALG`, `USACO`
+  - **Offline Time-Interval + Rollback DSU** (`ph-qd-offline-rollback`)
+    - **Type:** `hybrid_technique` · **Difficulty:** Advanced · **Tracks:** `competitive` · **Status:** `verified`
+    - **Parent:** `ph-query-decomp` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Projects edge lifetimes onto a time segment tree traversed via DFS with undoable DSU to simulate deletions offline.
+    - **Data Structures:** `ads-rollback-dsu`, `ads-segment-tree`
+    - **Techniques:** `cp-dynamic-connectivity`
+    - **Prerequisites:** `cp-dynamic-connectivity`
+    - **Combines:** `ads-rollback-dsu`, `ads-segment-tree`, `tech-offline-processing`
+    - **Sources:** `CP-ALG`, `CS166`
+
+### Bitwise & Mask Patterns (`ph-bitwise`)
+
+- **Type:** `main_pattern` · **Difficulty:** Intermediate · **Tracks:** `competitive`, `core` · **Status:** `verified`
+- **Parent:** *root* · **Canonical:** none · **Children:** `ph-bit-xor-cancel`, `ph-bit-per-bit`, `ph-bit-submask`, `ph-bit-max-xor`
+- **Rationale:** Exploits independent bit positions, self-inverse XOR cancellation, and word-level parallelism across arrays, strings, and graphs.
+- **Data Structures:** `ds-bit-array`, `ds-binary-trie`, `cp-xor-basis`
+- **Techniques:** `tech-bit-manipulation`
+- **Prerequisites:** `tech-bit-manipulation`
+- **Sources:** `CPH`, `CP-ALG`
+
+  - **XOR Cancellation & Prefix XOR** (`ph-bit-xor-cancel`)
+    - **Type:** `subpattern` · **Difficulty:** Beginner · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-bitwise` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Uses x ⊕ x = 0 to cancel paired duplicates, find missing elements, or query subarray XORs in O(1).
+    - **Data Structures:** `ds-static-array`
+    - **Prerequisites:** `tech-bit-manipulation`
+    - **Sources:** `CPH`, `CP-ALG`
+  - **Per-Bit Independence Aggregation** (`ph-bit-per-bit`)
+    - **Type:** `strategy` · **Difficulty:** Intermediate · **Tracks:** `competitive`, `core` · **Status:** `verified`
+    - **Parent:** `ph-bitwise` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Evaluates bitwise AND/OR/XOR sums independently across each bit position (0..30/60) to avoid quadratic pair loops.
+    - **Prerequisites:** `tech-bit-manipulation`
+    - **Sources:** `CPH`, `USACO`
+  - **Submask Enumeration** (`ph-bit-submask`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `competitive` · **Status:** `verified`
+    - **Parent:** `ph-bitwise` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Iterates strictly through all submasks s = (s - 1) & m of every mask in O(3^n) total operations.
+    - **Prerequisites:** `tech-bit-manipulation`
+    - **Sources:** `CPH`, `CP-ALG`
+  - **Max-XOR Selection (MSB-to-LSB Greedy)** (`ph-bit-max-xor`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `core`, `competitive` · **Status:** `needs_review`
+    - **Parent:** `ph-bitwise` · **Canonical:** none · **Children:** `ph-bit-max-pair-xor`, `ph-bit-max-subset-xor`
+    - **Rationale:** Selects bits greedily from most significant to least significant to maximize XOR; distinct alternative implementations handle pair XOR (Binary Trie) vs subset XOR (XOR Basis). Retains canonicalTopicId: null because Master Taxonomy v1.1 has no Max-XOR pattern topic.
+    - **Prerequisites:** `tech-bit-manipulation`, `par-greedy`
+    - **Related Topics:** `ds-binary-trie`, `cp-xor-basis`
+    - **Sources:** `USACO`
+    - **Max Pair XOR via Binary Trie** (`ph-bit-max-pair-xor`)
+      - **Type:** `hybrid_technique` · **Difficulty:** Intermediate · **Tracks:** `core`, `competitive` · **Status:** `needs_review`
+      - **Parent:** `ph-bit-max-xor` · **Canonical:** none · **Children:** leaf
+      - **Rationale:** Combines MSB-to-LSB greedy bit selection with a bitwise trie to query the element maximizing pairwise XOR in O(B) per element (R4 Option B: conservative needs_review).
+      - **Data Structures:** `ds-binary-trie`
+      - **Prerequisites:** `ds-binary-trie`, `par-greedy`
+      - **Combines:** `par-greedy`, `ds-binary-trie`
+      - **Sources:** `USACO`
+    - **Max Subset XOR via Linear Basis** (`ph-bit-max-subset-xor`)
+      - **Type:** `hybrid_technique` · **Difficulty:** Advanced · **Tracks:** `competitive` · **Status:** `needs_review`
+      - **Parent:** `ph-bit-max-xor` · **Canonical:** none · **Children:** leaf
+      - **Rationale:** Combines MSB-to-LSB greedy bit selection with a GF(2) XOR linear basis to compute the maximum XOR achievable by any subset (NEW-07: weak CP-ALG link removed; USACO only, needs_review).
+      - **Data Structures:** `cp-xor-basis`
+      - **Prerequisites:** `cp-xor-basis`, `par-greedy`
+      - **Combines:** `par-greedy`, `cp-xor-basis`
+      - **Sources:** `USACO`
+
+### Exhaustive & Split-Space Search (`ph-exhaustive-search`)
+
+- **Type:** `main_pattern` · **Difficulty:** Intermediate · **Tracks:** `competitive`, `core` · **Status:** `verified`
+- **Parent:** *root* · **Canonical:** none · **Children:** `ph-backtracking`, `ph-bt-mitm`
+- **Rationale:** Unified family for exploring combinatorial search spaces via recursive pruning (Backtracking) or half-space splitting (Meet in the Middle) (H3 Option B).
+- **Prerequisites:** `par-brute-force`
+- **Related Topics:** `par-backtracking`, `par-meet-in-the-middle`
+- **Sources:** `CPH`, `JE`, `USACO`
+
+  - **Backtracking & Choice-Tree Search** (`ph-backtracking`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+    - **Parent:** `ph-exhaustive-search` · **Canonical:** `pat-subset-backtracking` · **Children:** `ph-bt-subsets`, `ph-bt-permutations`, `ph-bt-constraint`, `ph-bt-dup-skip`
+    - **Rationale:** Preserved ID (C3/H3): recursive choose-recurse-undo subpattern under Exhaustive & Split-Space Search.
+    - **Techniques:** `tech-pruning`
+    - **Prerequisites:** `par-backtracking`
+    - **Sources:** `JE`, `CPH`
+    - **Include / Exclude Subset Tree** (`ph-bt-subsets`)
+      - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+      - **Parent:** `ph-backtracking` · **Canonical:** none · **Children:** leaf
+      - **Rationale:** Branches binarily on whether to include or skip the current item to generate all 2^n subsets or combination sums.
+      - **Prerequisites:** `par-backtracking`
+      - **Sources:** `JE`, `CPH`
+    - **Ordering / Permutation Tree** (`ph-bt-permutations`)
+      - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+      - **Parent:** `ph-backtracking` · **Canonical:** none · **Children:** leaf
+      - **Rationale:** Tracks used items or swaps positions to enumerate valid n! orderings, optionally skipping duplicate siblings.
+      - **Prerequisites:** `par-backtracking`
+      - **Sources:** `JE`, `CPH`
+    - **Constraint-Pruned Placement** (`ph-bt-constraint`)
+      - **Type:** `variation` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `verified`
+      - **Parent:** `ph-backtracking` · **Canonical:** none · **Children:** leaf
+      - **Rationale:** Maintains incremental row/column/diagonal/box occupancy checks to cut invalid branches immediately (e.g., N-Queens, Sudoku).
+      - **Techniques:** `tech-pruning`
+      - **Prerequisites:** `par-backtracking`, `tech-pruning`
+      - **Sources:** `JE`, `CPH`
+    - **Sorted Duplicate-Skipping Strategy** (`ph-bt-dup-skip`)
+      - **Type:** `strategy` · **Difficulty:** Intermediate · **Tracks:** `core` · **Status:** `needs_review`
+      - **Parent:** `ph-backtracking` · **Canonical:** none · **Children:** leaf
+      - **Rationale:** Sorts candidates upfront and skips equal adjacent choices at the same recursion depth (i > start && a[i] == a[i-1]) to eliminate duplicate combinations/permutations. Conceptually requires sorting by value rather than a specific sorting algorithm (reference sorts listed in relatedTopics) (v1.2.3).
+      - **Prerequisites:** `par-backtracking`
+      - **Related Topics:** `alg-mergesort`, `alg-quicksort`, `alg-heapsort`
+      - **Sources:** `CPH`
+  - **Meet in the Middle + Hash / Binary Search** (`ph-bt-mitm`)
+    - **Type:** `subpattern` · **Difficulty:** Intermediate · **Tracks:** `competitive`, `core` · **Status:** `verified`
+    - **Parent:** `ph-exhaustive-search` · **Canonical:** none · **Children:** leaf
+    - **Rationale:** Splits exponential search space into two halves joined using either a hash table or sorting with binary search (reclassified to subpattern to keep alternative lookup choices separate from genuine cooperating hybrids; mirrors Master Taxonomy v1.1 par-meet-in-the-middle).
+    - **Data Structures:** `ds-hash-table`
+    - **Algorithms:** `alg-binary-search`
+    - **Prerequisites:** `par-meet-in-the-middle`
+    - **Prerequisite Alternatives (Any Of):** (`ds-hash-table` OR `alg-binary-search`)
+    - **Related Topics:** `pat-subset-backtracking`
+    - **Sources:** `CPH`, `USACO`
+
+---
+
+_Generated strictly from `pattern-hierarchy.json` v1.2.3 with full structural and metadata parity. See `pattern-hierarchy-changelog-v1.2.md` for release history._

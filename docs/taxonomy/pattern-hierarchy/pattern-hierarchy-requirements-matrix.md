@@ -1,0 +1,30 @@
+# DsAlgo — Pattern Hierarchy v1.2 Requirements & Defect Traceability Results
+
+> **Updated:** `2026-12-23` (post Pattern Hierarchy **v1.2.3** sorting-`prerequisiteAnyOf` cleanup & `37/37` verification)
+> **Status:** **`37 / 37 PASSED, 0 FAILED`** — **Awaiting Final Human Approval**
+
+| Item | Requirement / Defect / Condition | Exact Resolution Implemented | Proving Test(s) | Status |
+| --- | --- | --- | --- | :---: |
+| **DEF-01** | Split alternative XOR structures out of `ph-bit-max-xor` | `ph-bit-max-xor` → `subpattern`, `canonicalTopicId: null`, `['USACO']`/`needs_review`; added `ph-bit-max-pair-xor` (`R4=B`) & `ph-bit-max-subset-xor` (`NEW-07`) | `RT-01`, `RT-04`, `S5`, `S6`, `P1` | **PASS** |
+| **DEF-02** | Align `ph-dp-state-compression` with `pat-state-compression-dp` | `tracks: ['core']`, `sourceRefs: ['CPH','USACO']`, Master v1.1 title difference documented | `RT-02`, `RT-06`, `S6`, `S8` | **PASS** |
+| **DEF-03 / G-15** | Complete Markdown/JSON parity | Regenerated `pattern-hierarchy.md` (`1,033` lines) rendering all structural + populated metadata fields; zero `[]` artifacts | `RT-03`, `S9`, `SC-04` | **PASS** |
+| **DEF-04** | Citation accuracy & strengthened D8 | Stripped unsubstantiated keys (`CLRS-4`, `JE`, `KT`, `CPH` on affected nodes); `ph-dp-profile` `['CP-ALG','USACO']`/`verified` (`R3=A`); `CPH` Sec. 7.6 held out pending PDF read | `RT-04`, `S8`, `SC-04` | **PASS** |
+| **DEF-05** | Stale `pattern-classification-rules.md` | Updated to `schemaVersion: "1.2.0"`, valid `ph-sw-*` IDs, §3.5 rule, `prerequisiteAnyOf` CNF spec, legacy alias note, `ph-bit-max-xor` `null` note | `RT-05` | **PASS** |
+| **DEF-06** | `ph-graph-modeling` difficulty mismatch | Updated `Beginner → Intermediate` (zero canonical difficulty/track mismatches remaining) | `RT-06`, `S9` | **PASS** |
+| **DEF-07** | Empty `prerequisites` review policy | Added `['pat-two-pointers']` to `ph-tp-boundary-greedy-shrink`; reviewed & justified 2 empty `prerequisites` (`ph-gm-layered`, `ph-qd-kth-order`) | `RT-07`, `S7` | **PASS** |
+| **DEF-08** | Surgical prerequisites, `anyOf` & MITM | `ph-gm-layered` & `ph-qd-kth-order` modeled via `prerequisiteAnyOf`; `ph-bt-mitm` → `subpattern` with `anyOf`; 3 direct component prereqs added; 3 canonical-subsumed hybrids kept minimal | `RT-08`, `S3`, `S7` | **PASS** |
+| **DEF-09** | Redundant self-parent links & exact `alg-01-bfs` | Removed 3 self-parent links; added targeted Master v1.1 cross-links (`alg-01-bfs` on `ph-graph-modeling`, etc.) | `RT-09`, `S7` | **PASS** |
+| **DEF-10 / R1=A** | Conflation in `ph-fs-midpoint` | Narrowed `ph-fs-midpoint` to 1x/2x midpoint; added `ph-tp-fixed-offset-list` under `ph-tp-same-direction` | `RT-10`, `S1–S4`, `P1` | **PASS** |
+| **DEF-11 / R2=A** | Multi-source BFS, Tree DP, legacy alias, report count | Re-parented `ph-gm-multi-source` → `ph-graph-modeling`; narrowed `ph-dp-tree` & added `ph-dp-rerooting`; noted legacy `ph-dnc-*` prefix; fixed report inventory wording | `RT-11`, `S2–S4`, `P1` | **PASS** |
+| **NEW-01** | `ph-pd-tree-diff` mandatory binary lifting | Mandatory `['pat-prefix-sum', 'pat-tree-dfs']`; LCA options moved to `prerequisiteAnyOf: [['alg-binary-lifting', 'alg-lca-euler-rmq', 'alg-tarjan-offline-lca']]` | `RT-08`, `SC-04` | **PASS** |
+| **NEW-06** | `ph-dp-rerooting` unrelated `CP-ALG` citation | Removed `CP-ALG`; `sourceRefs: ['USACO']`, `verificationStatus: 'needs_review'` | `RT-04`, `RT-11`, `SC-04` | **PASS** |
+| **NEW-07** | `ph-bit-max-subset-xor` weak `CP-ALG` citation | Removed `CP-ALG`; `sourceRefs: ['USACO']`, `verificationStatus: 'needs_review'` | `RT-01`, `RT-04`, `SC-04` | **PASS** |
+| **R3=A / R4=B** | Approved profile & pair-XOR decisions | `ph-dp-profile` `verified` (`['CP-ALG','USACO']`); `ph-bit-max-pair-xor` `['USACO']`/`needs_review` | `RT-01`, `RT-04`, `SC-04` | **PASS** |
+| **Totals (`RT-12`)** | Exact v1.2.1 counts & ID preservation | `124` nodes, `18` roots, `18/49/17/14/26`, `33/72/19`, `110/32`, `100/24`, `19` fields, `4` justified empty `prerequisites`, `124/124` preserved | `RT-12`, `S9`, `P1`, `SC-04` | **PASS** |
+| **FC-01 (Issue 1)** | `ph-pd-tree-diff` `hybridComponents` vs LCA alternatives | `hybridComponents: ['pat-prefix-sum', 'pat-tree-dfs']`; added backward-compatible optional `hybridComponentAnyOf: [['alg-binary-lifting', 'alg-lca-euler-rmq', 'alg-tarjan-offline-lca']]` | `FC-01`, `S7`, `RT-03`, `SC-04` | **PASS** |
+| **FC-02 (Issue 2)** | Interval sorting prerequisites (`ph-intervals`, `ph-int-merge`, `ph-int-scheduling`) | Replaced mandatory `alg-mergesort` with `prerequisiteAnyOf: [['alg-mergesort', 'alg-quicksort', 'alg-heapsort']]`; preserved `par-greedy` on `ph-int-scheduling` | `FC-02`, `RT-07`, `S7`, `SC-04` | **PASS** |
+| **FC-03 (Scope)** | Zero unintended edits to unrelated nodes (`v1.2.1`) | Semantic diff vs `v1.2.0` backup equals exact 4 target nodes (all others gained default `hybridComponentAnyOf: []` only) | `FC-03`, `SC-04` | **PASS** |
+| **MS-01–MS-05 (`v1.2.2`)** | 8-node Merge Sort prerequisite audit | Removed on `ph-tp-sorted-pair-sum`; moved to `relatedTopics` on `ph-tp-two-sequence`/`ph-ps-k-way-merge`; removed mandatory `alg-mergesort` on `ph-int-partitioning`/`ph-bt-dup-skip`; preserved `ph-dnc-agg`/`ph-dnc-inversions` *(5 sorting `anyOf` groups subsequently moved to `relatedTopics` in `v1.2.3`)* | `MS-01`–`MS-05`, `S3`, `S7`, `RT-03`, `SC-04` | **PASS** |
+| **SR-01–SR-03 (`v1.2.3`)** | Remove artificial sorting `prerequisiteAnyOf` from 5 nodes | Cleared `prerequisiteAnyOf: []` on `ph-gr-earliest-finish`, `ph-gr-lateness`, `ph-int-partitioning`, `ph-int-weighted-dp`, `ph-bt-dup-skip`; preserved genuine `prerequisites`/`algorithms`; recorded `alg-mergesort`, `alg-quicksort`, `alg-heapsort` in `relatedTopics` | `SR-01`–`SR-03`, `RT-03`, `SC-04` | **PASS** |
+| **Scope (`SC-01–04`)** | Master v1.1, audits, app/UI/DB/config untouched | Verified via timestamps, `git status -s`, & independent script | `SC-01`–`SC-04` | **PASS** |
+| **External checks** | Commercial textbooks, paywalls, `CPH` PDF body, LeetCode | Transparently disclosed in `pattern-hierarchy-testing-report.md` §3 | — | **BLOCKED** |
